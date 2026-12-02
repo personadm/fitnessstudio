@@ -1525,13 +1525,22 @@
    "hours": 5.25
   },
   {
-   "id": "2026-12-02-samuel-9",
+   "id": "2026-12-02-lina-9",
    "date": "2026-12-02",
-   "person": "Samuel",
+   "person": "Lina",
    "kind": "Studio",
    "start": 9,
    "end": 15,
    "hours": 6
+  },
+  {
+   "id": "2026-12-02-samuel-14",
+   "date": "2026-12-02",
+   "person": "Samuel",
+   "kind": "Studio",
+   "start": 14,
+   "end": 22,
+   "hours": 8
   },
   {
    "id": "2026-12-02-lou-15",
