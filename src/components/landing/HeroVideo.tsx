@@ -8,7 +8,6 @@ type Props = {
 
 const VIDEO_SRC = "/videos/erik-lp.mp4";
 const POSTER_SRC = "/images/erik-poster.jpg";
-const PETROL = "#0F6E56";
 
 /**
  * Vertrauens-Video (Erik) für die Landing-Page-Hero.
@@ -79,8 +78,7 @@ export function HeroVideo({ className }: Props) {
           <span className="relative flex h-16 w-16 items-center justify-center rounded-full bg-white/95 shadow-xl transition-transform duration-200 group-hover:scale-105 group-active:scale-95 md:h-20 md:w-20">
             <svg
               viewBox="0 0 24 24"
-              className="ml-1 h-7 w-7 md:h-9 md:w-9"
-              fill={PETROL}
+              className="ml-1 h-7 w-7 fill-brand-green md:h-9 md:w-9"
               aria-hidden
             >
               <path d="M8 5v14l11-7z" />

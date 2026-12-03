@@ -3,8 +3,7 @@
 // der Zugang läuft per Mail (Briefing-Vorgabe). Sekundär-CTA scrollt zum
 // Formular (#email). Server-Component: rein präsentationell, kein State.
 
-const PETROL = "#0F6E56";
-const GREEN = "#7CAE2D";
+// Farben: Tailwind-Tokens brand-green (Kampagne „Ochtrup nimmt ab", Flyer Dez. 2026).
 
 // Cover-/Mockup-Bild des Gratis-Start-Plans (transparentes 3D-Booklet-Render).
 const MOCKUP_SRC = "/images/plan-mockup.png";
@@ -49,7 +48,7 @@ export function PlanShowcase() {
                 className="absolute -inset-6 -z-10 rounded-[2rem] opacity-60 blur-2xl"
                 style={{
                   background:
-                    "radial-gradient(60% 60% at 50% 40%, rgba(124,174,45,0.35), transparent 70%)",
+                    "radial-gradient(60% 60% at 50% 40%, rgba(55,103,81,0.22), transparent 70%)",
                 }}
               />
               <img
@@ -65,10 +64,7 @@ export function PlanShowcase() {
 
           {/* Inhalt */}
           <div className="lg:col-span-7">
-            <div
-              className="inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold"
-              style={{ backgroundColor: "rgba(15,110,86,0.08)", color: PETROL }}
-            >
+            <div className="inline-flex items-center gap-2 rounded-full bg-brand-green/[0.08] px-3 py-1 text-xs font-semibold text-brand-green">
               Kostenlos · in 4 Minuten gelesen
             </div>
 
@@ -87,8 +83,7 @@ export function PlanShowcase() {
               {INCLUSIONS.map((item) => (
                 <li key={item.title} className="flex items-start gap-3">
                   <span
-                    className="mt-0.5 inline-flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full"
-                    style={{ backgroundColor: "rgba(124,174,45,0.15)", color: GREEN }}
+                    className="mt-0.5 inline-flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-brand-green/10 text-brand-green"
                     aria-hidden
                   >
                     ✓
@@ -103,8 +98,7 @@ export function PlanShowcase() {
 
             <a
               href="#email"
-              className="mt-9 inline-flex items-center gap-2 rounded-lg px-6 py-3.5 text-base font-semibold text-white transition-colors"
-              style={{ backgroundColor: PETROL }}
+              className="mt-9 inline-flex items-center gap-2 rounded-lg bg-brand-green px-6 py-3.5 text-base font-semibold text-white transition-colors hover:bg-brand-green/90"
             >
               Gratis-Start-Plan sichern →
             </a>

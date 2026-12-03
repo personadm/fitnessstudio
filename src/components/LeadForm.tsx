@@ -5,8 +5,6 @@ import { getAttribution } from "@/lib/attribution";
 
 type State = "idle" | "loading" | "success" | "error";
 
-const PETROL = "#0F6E56";
-
 /**
  * Schlankes Lead-Formular für die Landing-Page Hero-Sektion:
  *  - Vorname (required)
@@ -67,14 +65,8 @@ export function LeadForm() {
 
   if (state === "success") {
     return (
-      <div
-        className="rounded-xl border bg-white p-8 shadow-sm"
-        style={{ borderColor: "rgba(15,110,86,0.2)" }}
-      >
-        <div
-          className="mb-3 inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold"
-          style={{ backgroundColor: "rgba(15,110,86,0.1)", color: PETROL }}
-        >
+      <div className="rounded-xl border border-brand-green/20 bg-white p-8 shadow-sm">
+        <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-brand-green/10 px-3 py-1 text-xs font-semibold text-brand-green">
           ✓ Eingetragen
         </div>
         <h3 className="mb-3 text-xl font-semibold text-[#2C2C2A]">
@@ -137,7 +129,7 @@ export function LeadForm() {
             value={firstName}
             onChange={(e) => setFirstName(e.target.value)}
             disabled={state === "loading"}
-            className="mt-1.5 w-full rounded-lg border border-[#D8D2C7] bg-white px-3 py-2.5 text-base placeholder:text-[#A8A39A] outline-none transition-colors focus:border-[#0F6E56] focus:ring-1 focus:ring-[#0F6E56] disabled:opacity-50"
+            className="mt-1.5 w-full rounded-lg border border-[#D8D2C7] bg-white px-3 py-2.5 text-base placeholder:text-[#A8A39A] outline-none transition-colors focus:border-brand-green focus:ring-1 focus:ring-brand-green disabled:opacity-50"
           />
         </label>
 
@@ -151,7 +143,7 @@ export function LeadForm() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             disabled={state === "loading"}
-            className="mt-1.5 w-full rounded-lg border border-[#D8D2C7] bg-white px-3 py-2.5 text-base placeholder:text-[#A8A39A] outline-none transition-colors focus:border-[#0F6E56] focus:ring-1 focus:ring-[#0F6E56] disabled:opacity-50"
+            className="mt-1.5 w-full rounded-lg border border-[#D8D2C7] bg-white px-3 py-2.5 text-base placeholder:text-[#A8A39A] outline-none transition-colors focus:border-brand-green focus:ring-1 focus:ring-brand-green disabled:opacity-50"
           />
         </label>
       </div>
@@ -162,7 +154,7 @@ export function LeadForm() {
           checked={consent}
           onChange={(e) => setConsent(e.target.checked)}
           required
-          className="mt-0.5 h-4 w-4 accent-[#0F6E56]"
+          className="mt-0.5 h-4 w-4 accent-brand-green"
         />
         <span>
           Ich willige ein, dass meine Daten zur Zusendung des Gratis-Start-Plans
@@ -181,8 +173,7 @@ export function LeadForm() {
       <button
         type="submit"
         disabled={state === "loading" || !canSubmit}
-        className="mt-5 w-full rounded-lg px-5 py-3.5 text-base font-semibold text-white transition-colors disabled:cursor-not-allowed disabled:opacity-50"
-        style={{ backgroundColor: PETROL }}
+        className="mt-5 w-full rounded-lg bg-brand-green px-5 py-3.5 text-base font-semibold text-white transition-colors hover:bg-brand-green/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
       >
         {state === "loading" ? "Sendet…" : "Ja, schick mir meinen Gratis-Start-Plan →"}
       </button>

@@ -16,11 +16,8 @@ export const dynamic = "force-dynamic";
 
 const STUDIO = process.env.STUDIO_NAME ?? "Studio Iron";
 
-// Etwas tiefer/refiner als das Neon-Grün vorher
-const GREEN = "#7CAE2D";
-
-// Neue Akzentfarbe für Hero & Form (Briefing Mai 2026)
-const PETROL = "#0F6E56";
+// Farben: Kampagne „Ochtrup nimmt ab" (Flyer Dez. 2026) → Tailwind-Tokens
+// brand-green / brand-red (tailwind.config.ts).
 
 const HERO_BANNER = "/images/coaches-tina-erik.jpg";
 
@@ -77,6 +74,13 @@ export default async function LandingPage() {
 
       {/* ─── Top Bar (Logo + Studio-Name, kein Anmelden-Link mehr) ─── */}
       <header className="border-b border-ink/10">
+        {/* Motto der Kampagne — wie oben auf dem Flyer, damit Leute aus der
+            Mundpropaganda/vom QR-Code die Aktion sofort wiedererkennen. */}
+        <div className="bg-brand-red">
+          <p className="mx-auto max-w-7xl px-6 py-2.5 text-center font-sans text-sm font-bold uppercase tracking-[0.2em] text-cream md:text-base">
+            Ochtrup nimmt ab
+          </p>
+        </div>
         <div className="mx-auto flex max-w-7xl items-center gap-4 px-6 py-4">
           <img
             src={LOGO_URL}
@@ -86,10 +90,7 @@ export default async function LandingPage() {
             className="h-11 w-11 flex-shrink-0"
             loading="eager"
           />
-          <span
-            className="text-lg font-semibold tracking-tight md:text-xl"
-            style={{ color: PETROL }}
-          >
+          <span className="text-lg font-semibold tracking-tight text-brand-green md:text-xl">
             Deine Gesundheitscoaches
           </span>
         </div>
@@ -102,13 +103,7 @@ export default async function LandingPage() {
             {/* Kopf: Pille + Headline + Subline (Desktop links oben) */}
             <div className="lg:col-span-7 lg:col-start-1 lg:row-start-1">
               {/* Pille */}
-              <div
-                className="inline-block rounded-full px-4 py-2 text-sm font-medium"
-                style={{
-                  backgroundColor: "rgba(15,110,86,0.08)",
-                  color: PETROL,
-                }}
-              >
+              <div className="inline-block rounded-full bg-brand-green/[0.08] px-4 py-2 text-sm font-medium text-brand-green">
                 Seit über 25 Jahren · Tausende Menschen erfolgreich begleitet
               </div>
 
@@ -117,11 +112,8 @@ export default async function LandingPage() {
                 In 6 Wochen zu deinem Ziel: leichter, schmerzfrei, voller Energie.
               </h1>
 
-              {/* Grüne Betonungszeile */}
-              <p
-                className="mt-5 text-xl font-semibold leading-snug md:text-2xl"
-                style={{ color: PETROL }}
-              >
+              {/* Rote Betonungszeile (Flyer-Rot) */}
+              <p className="mt-5 text-xl font-semibold leading-snug text-brand-red md:text-2xl">
                 Auch wenn bisher nichts davon funktioniert hat.
               </p>
             </div>
@@ -160,11 +152,7 @@ export default async function LandingPage() {
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-3">
                     <span
-                      className="mt-0.5 inline-flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full"
-                      style={{
-                        backgroundColor: "rgba(15,110,86,0.1)",
-                        color: PETROL,
-                      }}
+                      className="mt-0.5 inline-flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-brand-green/10 text-brand-green"
                       aria-hidden
                     >
                       ✓
@@ -216,11 +204,11 @@ export default async function LandingPage() {
       {/* ─── Das steckt drin: Gratis-Start-Plan (Lead-Magnet-Showcase) ─── */}
       <PlanShowcase />
 
-      {/* ─── Testimonials (schwarz) ─── */}
-      <section className="bg-ink text-cream">
+      {/* ─── Testimonials (Flyer-Rot) ─── */}
+      <section className="bg-brand-red text-cream">
         <div className="mx-auto max-w-7xl px-6 py-20 md:py-24">
           <div className="mb-12 max-w-2xl">
-            <p className="label !text-acid mb-4">Das sagen unsere Kunden</p>
+            <p className="label !text-cream/80 mb-4">Das sagen unsere Kunden</p>
             <h2 className="text-display-italic text-cream text-5xl leading-[0.95] md:text-7xl">
               Echte
               <br />
@@ -272,12 +260,12 @@ export default async function LandingPage() {
         </div>
       </section>
 
-      {/* ─── So arbeiten wir (grüner Block) ─── */}
-      <section style={{ backgroundColor: GREEN }}>
+      {/* ─── So arbeiten wir (grüner Block, Flyer-Grün) ─── */}
+      <section className="bg-brand-green">
         <div className="mx-auto max-w-7xl px-6 py-20 md:py-28">
           <div className="grid grid-cols-12 gap-8 mb-16">
             <div className="col-span-12 md:col-span-5">
-              <p className="label !text-cream/70 mb-4">Unser Weg</p>
+              <p className="label !text-cream/85 mb-4">Unser Weg</p>
               <h2 className="text-display-italic text-cream text-5xl md:text-7xl leading-[0.95]">
                 Der
                 <br />
@@ -314,7 +302,7 @@ export default async function LandingPage() {
               },
             ].map((p) => (
               <div key={p.title}>
-                <p className="font-mono text-xs uppercase tracking-[0.14em] text-cream/70 mb-3">
+                <p className="font-mono text-xs uppercase tracking-[0.14em] text-cream/85 mb-3">
                   {p.num}
                 </p>
                 <h3 className="text-display text-cream text-3xl md:text-4xl mb-4">{p.title}</h3>
@@ -333,9 +321,7 @@ export default async function LandingPage() {
             <h2 className="text-display text-3xl leading-[1] md:text-5xl">
               Fünf Bausteine.
               <br />
-              <span className="text-display-italic" style={{ color: GREEN }}>
-                Ein System.
-              </span>
+              <span className="text-display-italic text-brand-green">Ein System.</span>
             </h2>
           </div>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
@@ -420,7 +406,7 @@ function LocationBlock({ loc, alignRight }: { loc: LocSummary; alignRight?: bool
 
   return (
     <div className={className}>
-      <p className="font-mono text-xs uppercase tracking-[0.12em]" style={{ color: GREEN }}>
+      <p className="font-mono text-xs uppercase tracking-[0.12em] text-brand-green">
         {displayName}
       </p>
       {loc.street && <p className="mt-2 text-base text-display">{loc.street}</p>}
