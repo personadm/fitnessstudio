@@ -15,7 +15,21 @@ import rawPlan from "./plan-data.json";
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 const hour = z.number().min(0).max(24);
 
-export const SHIFT_KINDS = ["Studio", "Urlaub", "Schule", "Ahaus", "Five-Schulung", "Feiertag"] as const;
+/**
+ * Studio = Dienst auf der Fläche. Alles andere ist angerechnete Zeit außerhalb
+ * der Fläche: Schulung (z. B. donnerstags 14–16 Uhr) und Teammeeting (für alle,
+ * die zur Meeting-Zeit nicht ohnehin im Dienst sind) zählen als Einsatztag.
+ */
+export const SHIFT_KINDS = [
+  "Studio",
+  "Urlaub",
+  "Schule",
+  "Ahaus",
+  "Five-Schulung",
+  "Schulung",
+  "Teammeeting",
+  "Feiertag",
+] as const;
 export const EVENT_CATEGORIES = ["kurs", "meeting", "stash", "hinweis"] as const;
 
 /** Nur angerechnete Zeit an Feier- und Schließtagen — zählt nicht als Einsatztag. */

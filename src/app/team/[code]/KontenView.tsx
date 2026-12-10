@@ -11,14 +11,20 @@ import {
 import type { AccountsOverview, MonthAccount, PreviousPlan } from "@/lib/schichtplan/konten";
 import type { Person, ShiftKind } from "@/lib/schichtplan/plan";
 
-const KIND_COLUMNS: { kind: ShiftKind; label: string }[] = [
-  { kind: "Studio", label: "Studio" },
-  { kind: "Schule", label: "Schule" },
-  { kind: "Urlaub", label: "Urlaub" },
-  { kind: "Five-Schulung", label: "Schulung" },
-  { kind: "Ahaus", label: "Ahaus" },
-  { kind: "Feiertag", label: "Feiertag" },
+/** Spalten der Monatsübersicht; Five- und allgemeine Schulungen teilen sich eine Spalte. */
+const KIND_COLUMNS: { key: string; kinds: readonly ShiftKind[]; label: string; title?: string }[] = [
+  { key: "studio", kinds: ["Studio"], label: "Studio" },
+  { key: "schule", kinds: ["Schule"], label: "Schule" },
+  { key: "urlaub", kinds: ["Urlaub"], label: "Urlaub" },
+  { key: "schulung", kinds: ["Five-Schulung", "Schulung"], label: "Schulung" },
+  { key: "meeting", kinds: ["Teammeeting"], label: "Meeting", title: "Teammeeting außerhalb der Schicht" },
+  { key: "ahaus", kinds: ["Ahaus"], label: "Ahaus" },
+  { key: "feiertag", kinds: ["Feiertag"], label: "Feiertag" },
 ];
+
+function columnHours(row: MonthAccount, kinds: readonly ShiftKind[]): number {
+  return kinds.reduce((sum, k) => sum + (row.byKind[k] ?? 0), 0);
+}
 /** Skala der Saldo-Balken: ±25 h füllen die halbe Breite. */
 const BALANCE_SCALE_HOURS = 25;
 
@@ -187,7 +193,7 @@ function MonthTable({ rows, colorOf }: { rows: MonthAccount[]; colorOf: (name: s
             <th className="px-2.5 py-2 text-right font-semibold">Vortrag</th>
             <th className="px-2.5 py-2 text-right font-semibold">Angerechnet</th>
             {KIND_COLUMNS.map((c) => (
-              <th key={c.kind} className="px-2.5 py-2 text-right font-semibold">
+              <th key={c.key} className="px-2.5 py-2 text-right font-semibold" title={c.title}>
                 {c.label}
               </th>
             ))}
@@ -195,7 +201,9 @@ function MonthTable({ rows, colorOf }: { rows: MonthAccount[]; colorOf: (name: s
             <th className="px-2.5 py-2 text-right font-semibold">Monat</th>
             <th className="px-2.5 py-2 text-right font-semibold">Stand</th>
             <th className="px-2.5 py-2 text-right font-semibold" title="Reguläre Wochenenddienste">WE</th>
-            <th className="px-2.5 py-2 text-right font-semibold" title="Dienste bis 22 Uhr">22 Uhr</th>
+            <th className="px-2.5 py-2 text-right font-semibold" title="Dienste bis Ladenschluss (bis Dezember 22 Uhr, ab Januar 21 Uhr)">
+              Schluss
+            </th>
             <th className="px-2.5 py-2 text-right font-semibold" title="Feierabend um 20:15">20:15</th>
             <th className="px-2.5 py-2 text-right font-semibold">€/h</th>
             <th className="px-2.5 py-2 text-right font-semibold">Kosten</th>
@@ -214,11 +222,14 @@ function MonthTable({ rows, colorOf }: { rows: MonthAccount[]; colorOf: (name: s
               </td>
               <td className={num}>{r.openingHours === null ? "–" : formatSignedHours(r.openingHours)}</td>
               <td className={`${num} font-semibold`}>{formatHours(r.creditedHours)}</td>
-              {KIND_COLUMNS.map((c) => (
-                <td key={c.kind} className={`${num} text-ink-soft`}>
-                  {r.byKind[c.kind] ? formatHours(r.byKind[c.kind] ?? 0) : "–"}
-                </td>
-              ))}
+              {KIND_COLUMNS.map((c) => {
+                const hours = columnHours(r, c.kinds);
+                return (
+                  <td key={c.key} className={`${num} text-ink-soft`}>
+                    {hours > 0 ? formatHours(Math.round(hours * 100) / 100) : "–"}
+                  </td>
+                );
+              })}
               <td className={num}>{r.targetHours === null ? "–" : formatHours(r.targetHours)}</td>
               <td className={num} style={{ color: balanceColor(r.differenceHours) }}>
                 {r.differenceHours === null ? "–" : formatSignedHours(r.differenceHours)}

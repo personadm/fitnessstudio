@@ -307,7 +307,7 @@ function Legend() {
           className="h-3.5 w-5 rounded border border-dashed border-ink-soft"
           style={{ background: "repeating-linear-gradient(135deg, rgba(58,53,48,0.25) 0 3px, transparent 3px 6px)" }}
         />
-        Urlaub, Schule, Schulung, Ahaus, Feiertag (angerechnet)
+        Urlaub, Schule, Schulung, Meeting, Ahaus, Feiertag (angerechnet)
       </span>
       {marks.map((m) => (
         <span key={m.key} className="flex items-center gap-1.5">

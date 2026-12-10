@@ -13,6 +13,7 @@ import {
   weekdayShort,
 } from "@/lib/schichtplan/calendar";
 import { EVENT_STYLES, KIND_STYLES, WARNING_COLOR, personColor, tint } from "@/lib/schichtplan/display";
+import { periodFor } from "@/lib/schichtplan/periods";
 import type { Person, PlanEvent, Shift } from "@/lib/schichtplan/plan";
 import {
   type PlanIndex,
@@ -27,7 +28,6 @@ const HEADER_PX = 60;
 const LANE_MIN_PX = 40;
 const EXTERNAL_LANE_MIN_PX = 30;
 const LANE_MIN_PX_WIDE = 132;
-const WEEKEND_OPEN = { start: 10, end: 15 };
 const NOW_REFRESH_MS = 60_000;
 
 const SURFACE = "#FBF8F2";
@@ -199,11 +199,7 @@ function DayColumn({
         className={`relative flex ${weekend ? "bg-[#F4EEE3]" : ""}`}
         style={{ height: (endHour - startHour) * HOUR_PX, backgroundImage: HOUR_LINES }}
       >
-        {closure ? (
-          <ClosedDay label={closure} />
-        ) : (
-          weekend && <ClosedBlocks startHour={startHour} endHour={endHour} />
-        )}
+        {closure ? <ClosedDay label={closure} /> : <ClosedBlocks day={day} startHour={startHour} endHour={endHour} />}
         {lanes.map((person, i) => (
           <Lane
             key={person.name}
@@ -245,11 +241,13 @@ function DayColumn({
   );
 }
 
-/** Wochenende: nur 10–15 Uhr geöffnet; die übrige Zeit schraffiert. */
-function ClosedBlocks({ startHour, endHour }: { startHour: number; endHour: number }) {
+/** Zeit außerhalb der Öffnungszeiten des Tages schraffieren (Wochenende 10–15 Uhr, ab 2027 Mo–Fr 8–21 Uhr). */
+function ClosedBlocks({ day, startHour, endHour }: { day: string; startHour: number; endHour: number }) {
+  const period = periodFor(day);
+  const open = isWeekend(day) ? period.weekendOpen : period.weekdayOpen;
   const blocks = [
-    { from: startHour, to: WEEKEND_OPEN.start },
-    { from: WEEKEND_OPEN.end, to: endHour },
+    { from: startHour, to: open.start },
+    { from: open.end, to: endHour },
   ].filter((b) => b.to > b.from);
   return (
     <>

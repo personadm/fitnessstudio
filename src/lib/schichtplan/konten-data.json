@@ -9,7 +9,8 @@
   "Leon": null,
   "Erik": null,
   "Falk": 14,
-  "Lina Wessling": null
+  "Lina Wessling": null,
+  "Tina": null
  },
  "openingBalances": [
   {
@@ -181,16 +182,18 @@
  },
  "assumptions": [
   "Soll 150,5 h pro Monat (aus Numbers). Die Oktober-Datei rechnete mit 155 h (35 h × 31/7) und Übertrag 0 – daher dort andere Endstände.",
-  "Schule wird mit 7 h, Urlaub/Feiertag mit 5,83 h pro Tag angerechnet. Feier- und Schließtage Mo–Fr gelten nur als Gutschrift und nicht als Einsatztag; Feiertage am Samstag (03.10., 26.12.) ohne Gutschrift.",
-  "Ahaus-Tage sind vorläufig mit 7 h (09–16 Uhr) als bezahlter externer Tag angerechnet – unbestätigt.",
+  "Schule wird mit 7 h, Urlaub/Feiertag mit 5,83 h pro Tag angerechnet. Feier- und Schließtage Mo–Fr gelten nur als Gutschrift und nicht als Einsatztag (zuletzt Neujahr, 01.01.2027); Feiertage am Samstag (03.10., 26.12.) ohne Gutschrift.",
+  "Ahaus-Tage (bis Dezember 2026) sind vorläufig mit 7 h (09–16 Uhr) als bezahlter externer Tag angerechnet – unbestätigt. Ab Januar 2027 entfällt Ahaus.",
   "Krankheit würde vorläufig nach ausgefallenen Planstunden angerechnet.",
   "Historische Zeiten ohne Pausenabzug übernommen.",
   "Alle Werte sind Plan/Prognose, keine bestätigten Ist-Stunden.",
   "Kosten = angerechnete Stunden × Stundenlohn, ohne Arbeitgeber-Nebenkosten und Zuschläge – keine Lohnabrechnung.",
   "Milena: Stundenlohn unbekannt; ihr Saldo Ende Oktober ist kein bestätigter Austrittssaldo.",
-  "Falk: Notfallreserve ohne eigenes Stundenkonto.",
+  "Falk: Notfallreserve ohne eigenes Stundenkonto; ab Januar 2027 nicht mehr in der Planung.",
   "38 h/Woche als Obergrenze ist eine Annahme aus der bisherigen Berechnung, keine bestätigte Vertragsregel.",
-  "Leon: Stundenlohn unbekannt – seine Montagsdienste fehlen in den Kosten."
+  "Leon, Erik und Tina: Stundenlohn unbekannt – ihre Dienste fehlen in den Kosten.",
+  "Teammeetings und Schulungen außerhalb der Schicht werden mit ihrer Dauer angerechnet und zählen als Einsatztag.",
+  "Ab Januar 2027: Öffnungszeiten Mo–Fr 8–21 Uhr, Sa/So/Feiertag 10–15 Uhr; Schichten 8–15 und 15–21 Uhr."
  ],
  "previousPlans": [
   {
@@ -464,6 +467,93 @@
    "kind": "offen",
    "title": "Spätdienste bei Minderjährigen",
    "text": "Hinweis aus der Oktober-Datei: Falls Lina oder Samuel unter 18 sind, dürfen sie in der Regel nur bis 20 Uhr arbeiten – dann passen die Dienste bis 22 Uhr nicht."
+  },
+  {
+   "month": "2027-01",
+   "kind": "diskrepanz",
+   "title": "Zwei Personen bei jedem Kurs ↔ max. 5 Einsatztage",
+   "text": "Mit den festen Kursdiensten, dem Teammeeting für alle und den freien Tagen rund ums Wochenende sind Lou, Lina und Samuel an 5 Tagen pro Woche verplant. Für die zweite Person während der Vormittagskurse (9:15–10:15 Uhr) bleibt an 9 Tagen niemand aus dem Stammteam: Erik kommt dafür jeweils eine Stunde (Mo 04., 11., 18., 25.01., Mi 06.01., Fr 08., 15., 22., 29.01.). Alternative: Erik übernimmt dort den ganzen Frühdienst 8–15 Uhr (7 h statt 1 h)."
+  },
+  {
+   "month": "2027-01",
+   "kind": "diskrepanz",
+   "title": "Azubis bis 35 h ↔ Schichtlängen",
+   "text": "Mit 7-h-Frühdiensten, 6-h-Spätdiensten, 5-h-Wochenenden und höchstens 5 Tagen kommen Lina und Samuel auf 27–34 h pro Woche. Januar: Lou 145,83 h, Lina 134,83 h, Samuel 134,83 h (Soll 150,5 h). Stand 31.01.: Lou −29,71 h, Lina −36,18 h, Samuel −44,43 h."
+  },
+  {
+   "month": "2027-01",
+   "kind": "diskrepanz",
+   "title": "Übergabe um 15 Uhr ↔ Einarbeitung durch Lou",
+   "text": "Lou arbeitet an 7 Tagen ohne Lina oder Samuel (06., 08., 11., 15., 22., 28. und 29.01.) – meist, weil Erik die Kurszeit am Vormittag abdeckt."
+  },
+  {
+   "month": "2027-01",
+   "kind": "annahme",
+   "title": "Wochenenden fair gewechselt",
+   "text": "Lou hat freitags den Kurs und kann deshalb nicht sonntags arbeiten (Sonntag → Fr + Sa frei), Samuel hat montags den Kurs und kann nicht samstags arbeiten (Samstag → So + Mo frei). Verteilung: Lou Sa 02., 23. und 30.01., Lina So 03., So 10. und Sa 16.01., Samuel So 17., 24. und 31.01., Erik Sa 09.01."
+  },
+  {
+   "month": "2027-01",
+   "kind": "annahme",
+   "title": "Teammeeting dienstags 14–15 Uhr",
+   "text": "Für Lou, Lina, Samuel, Leon und Erik (nicht Tina). Der Frühdienst ist bis 15 Uhr ohnehin da; wer sonst um 14 Uhr nicht im Dienst ist, hat einen Eintrag „Teammeeting“ (1 h, zählt als Einsatztag) – Lou und der zweite Spätdienst kommen also um 14 Uhr, Leon und Erik nur für das Meeting."
+  },
+  {
+   "month": "2027-01",
+   "kind": "annahme",
+   "title": "Schulung donnerstags 14–16 Uhr",
+   "text": "Für Lou, Lina und Tina. Lina ist 8–14 Uhr auf der Fläche und 14–16 Uhr in der Schulung (zusammen 8 h), Lou ebenso – am 28.01. dafür nach der Schulung 16–21 Uhr. Damit ab 14 Uhr jemand auf der Fläche ist, beginnt der Spätdienst donnerstags um 14 Uhr (Samuel 14–21 Uhr, am 28.01. Samuel 8–16 Uhr)."
+  },
+  {
+   "month": "2027-01",
+   "kind": "annahme",
+   "title": "Tinas Kurse",
+   "text": "Donnerstags 18–20 Uhr und im Januar sonntags 10–11 Uhr. Tina ist neu als Kursleitung angelegt, ohne Stundenkonto; sie ist auch bei den Schulungen dabei.",
+   "confirmedOn": "2026-12-10"
+  },
+  {
+   "month": "2027-01",
+   "kind": "annahme",
+   "title": "Five-Gym-Schulung am Sa 09.01. im Studio",
+   "text": "10–14 Uhr für alle Mitarbeiter. Erik hat den Samstagsdienst 10–15 Uhr und nimmt im Studio teil. Die Schulung zählt als Einsatztag, aber nicht als Wochenendschicht – Lina arbeitet am So 10.01. und ist trotzdem dabei.",
+   "confirmedOn": "2026-12-10"
+  },
+  {
+   "month": "2027-01",
+   "kind": "annahme",
+   "title": "Ahaus entfällt ab Januar",
+   "text": "Lou ist ab Januar nicht mehr in Ahaus und kann auch montags in Ochtrup arbeiten.",
+   "confirmedOn": "2026-12-10"
+  },
+  {
+   "month": "2027-01",
+   "kind": "annahme",
+   "title": "Neujahr geschlossen",
+   "text": "Am Fr 01.01. bleibt das Studio zu; Lou, Lina und Samuel bekommen 5,83 h Feiertag angerechnet."
+  },
+  {
+   "month": "2027-01",
+   "kind": "annahme",
+   "title": "Falk und Lina Wessling nicht mehr in der Planung",
+   "text": "Ab 01.01.2027 ausgetragen; im November und Dezember bleiben ihre Einsätze sichtbar. Als Vertretung bleibt nur Erik."
+  },
+  {
+   "month": "2027-01",
+   "kind": "offen",
+   "title": "Stundenlöhne Leon, Erik und Tina",
+   "text": "Unbekannt – Leons 56 h, Eriks 22 h und Tinas 25 h fehlen in den Kosten."
+  },
+  {
+   "month": "2027-01",
+   "kind": "offen",
+   "title": "Montag 01.02. für Lou frei",
+   "text": "Lou hat am Sa 30.01. die Samstagsschicht; nach der Wochenend-Regel ist Mo 01.02. für sie frei – beim Februar-Plan beachten."
+  },
+  {
+   "month": "2027-01",
+   "kind": "offen",
+   "title": "Dienste bis 21 Uhr bei Minderjährigen",
+   "text": "Falls Lina oder Samuel unter 18 sind, dürfen sie in der Regel nur bis 20 Uhr arbeiten – dann passen die Spätdienste bis 21 Uhr nicht."
   }
  ]
 }

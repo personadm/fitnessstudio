@@ -1,6 +1,7 @@
 import { z } from "zod";
 import rawKonten from "./konten-data.json";
 import { isWeekend } from "./calendar";
+import { periodFor } from "./periods";
 import { SHIFT_KINDS, type ShiftKind, type TeamPlan } from "./plan";
 
 /**
@@ -127,8 +128,6 @@ export interface AccountsOverview {
   planningNotes: PlanningNote[];
 }
 
-const CLOSING_END = 22;
-const EARLY_END = 20.25;
 const TOLERANCE = 0.005;
 
 const round2 = (n: number) => Math.round(n * 100) / 100;
@@ -224,8 +223,8 @@ export function buildAccounts(plan: TeamPlan): AccountsOverview {
         differenceHours,
         closingHours,
         weekendShifts: studio.filter((s) => isWeekend(s.date)).length,
-        closingShifts: studio.filter((s) => s.end >= CLOSING_END).length,
-        earlyEnds: studio.filter((s) => s.end === EARLY_END).length,
+        closingShifts: studio.filter((s) => s.end >= periodFor(s.date).closingEnd).length,
+        earlyEnds: studio.filter((s) => s.end === periodFor(s.date).earlyEnd).length,
         wageEUR: wage,
         costCents: wage === null ? null : Math.round(creditedHours * wage * 100),
       };

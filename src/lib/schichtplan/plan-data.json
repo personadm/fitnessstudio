@@ -2,7 +2,7 @@
  "source": {
   "exportDate": "2026-10-26",
   "label": "Übergabe-Export (veröffentlichter Ausgangsstand)",
-  "note": "Planstand – Planstunden sind keine bestätigten Ist-Stunden. Oktober-Kurse aus Schichtplan_Oktober_2026.xlsx. November am 28.10.2026 angepasst: Falk raus, Erik als Vertretung (16., 20., 27.11.). Dezember am 09.11.2026 geplant (geschlossen 24., 25., 26. und 31.12.) und ergänzt: Kurse in Lous Urlaub, „Gesunde Gelenke“ durch das Team; Lous Ahaus-Montage zählen als Einsatztag."
+  "note": "Planstand – Planstunden sind keine bestätigten Ist-Stunden. Oktober-Kurse aus Schichtplan_Oktober_2026.xlsx. November am 28.10.2026 angepasst: Falk raus, Erik als Vertretung (16., 20., 27.11.). Dezember am 09.11.2026 geplant (geschlossen 24., 25., 26. und 31.12.) und ergänzt: Kurse in Lous Urlaub, „Gesunde Gelenke“ durch das Team; Lous Ahaus-Montage zählen als Einsatztag. Januar 2027 am 10.12.2026 geplant: Öffnungszeiten Mo–Fr 8–21 Uhr, feste Kursdienste, Teammeeting dienstags 14–15 Uhr, Schulung donnerstags 14–16 Uhr, Five-Gym-Schulung am 09.01. im Studio (der Samstagsdienst nimmt dort teil), Neujahr geschlossen."
  },
  "people": [
   {
@@ -63,15 +63,21 @@
    "inactiveFrom": null
   },
   {
-   "name": "Lina Wessling",
+   "name": "Tina",
    "role": "Kursleitung",
    "inactiveFrom": null,
    "unavailable": []
   },
   {
+   "name": "Lina Wessling",
+   "role": "Kursleitung",
+   "inactiveFrom": "2027-01-01",
+   "unavailable": []
+  },
+  {
    "name": "Falk",
    "role": "Notfallreserve",
-   "inactiveFrom": null
+   "inactiveFrom": "2027-01-01"
   }
  ],
  "shifts": [
@@ -2252,6 +2258,1113 @@
    "start": 9,
    "end": 16,
    "hours": 5.83
+  },
+  {
+   "id": "2027-01-01-lina-8-feiertag",
+   "date": "2027-01-01",
+   "person": "Lina",
+   "kind": "Feiertag",
+   "start": 8,
+   "end": 15,
+   "hours": 5.83
+  },
+  {
+   "id": "2027-01-01-lou-8-feiertag",
+   "date": "2027-01-01",
+   "person": "Lou",
+   "kind": "Feiertag",
+   "start": 8,
+   "end": 15,
+   "hours": 5.83
+  },
+  {
+   "id": "2027-01-01-samuel-8-feiertag",
+   "date": "2027-01-01",
+   "person": "Samuel",
+   "kind": "Feiertag",
+   "start": 8,
+   "end": 15,
+   "hours": 5.83
+  },
+  {
+   "id": "2027-01-02-lou-10",
+   "date": "2027-01-02",
+   "person": "Lou",
+   "kind": "Studio",
+   "start": 10,
+   "end": 15,
+   "hours": 5
+  },
+  {
+   "id": "2027-01-03-lina-10",
+   "date": "2027-01-03",
+   "person": "Lina",
+   "kind": "Studio",
+   "start": 10,
+   "end": 15,
+   "hours": 5
+  },
+  {
+   "id": "2027-01-03-tina-10",
+   "date": "2027-01-03",
+   "person": "Tina",
+   "kind": "Studio",
+   "start": 10,
+   "end": 11,
+   "hours": 1
+  },
+  {
+   "id": "2027-01-04-samuel-8",
+   "date": "2027-01-04",
+   "person": "Samuel",
+   "kind": "Studio",
+   "start": 8,
+   "end": 15,
+   "hours": 7
+  },
+  {
+   "id": "2027-01-04-erik-915",
+   "date": "2027-01-04",
+   "person": "Erik",
+   "kind": "Studio",
+   "start": 9.25,
+   "end": 10.25,
+   "hours": 1.0
+  },
+  {
+   "id": "2027-01-04-leon-15",
+   "date": "2027-01-04",
+   "person": "Leon",
+   "kind": "Studio",
+   "start": 15,
+   "end": 21,
+   "hours": 6
+  },
+  {
+   "id": "2027-01-04-lina-15",
+   "date": "2027-01-04",
+   "person": "Lina",
+   "kind": "Studio",
+   "start": 15,
+   "end": 21,
+   "hours": 6
+  },
+  {
+   "id": "2027-01-05-samuel-8",
+   "date": "2027-01-05",
+   "person": "Samuel",
+   "kind": "Studio",
+   "start": 8,
+   "end": 15,
+   "hours": 7
+  },
+  {
+   "id": "2027-01-05-erik-14-teammeeting",
+   "date": "2027-01-05",
+   "person": "Erik",
+   "kind": "Teammeeting",
+   "start": 14,
+   "end": 15,
+   "hours": 1
+  },
+  {
+   "id": "2027-01-05-leon-14-teammeeting",
+   "date": "2027-01-05",
+   "person": "Leon",
+   "kind": "Teammeeting",
+   "start": 14,
+   "end": 15,
+   "hours": 1
+  },
+  {
+   "id": "2027-01-05-lina-14-teammeeting",
+   "date": "2027-01-05",
+   "person": "Lina",
+   "kind": "Teammeeting",
+   "start": 14,
+   "end": 15,
+   "hours": 1
+  },
+  {
+   "id": "2027-01-05-lou-14-teammeeting",
+   "date": "2027-01-05",
+   "person": "Lou",
+   "kind": "Teammeeting",
+   "start": 14,
+   "end": 15,
+   "hours": 1
+  },
+  {
+   "id": "2027-01-05-lina-15",
+   "date": "2027-01-05",
+   "person": "Lina",
+   "kind": "Studio",
+   "start": 15,
+   "end": 21,
+   "hours": 6
+  },
+  {
+   "id": "2027-01-05-lou-15",
+   "date": "2027-01-05",
+   "person": "Lou",
+   "kind": "Studio",
+   "start": 15,
+   "end": 21,
+   "hours": 6
+  },
+  {
+   "id": "2027-01-06-lou-8",
+   "date": "2027-01-06",
+   "person": "Lou",
+   "kind": "Studio",
+   "start": 8,
+   "end": 15,
+   "hours": 7
+  },
+  {
+   "id": "2027-01-06-erik-915",
+   "date": "2027-01-06",
+   "person": "Erik",
+   "kind": "Studio",
+   "start": 9.25,
+   "end": 10.25,
+   "hours": 1.0
+  },
+  {
+   "id": "2027-01-06-leon-15",
+   "date": "2027-01-06",
+   "person": "Leon",
+   "kind": "Studio",
+   "start": 15,
+   "end": 21,
+   "hours": 6
+  },
+  {
+   "id": "2027-01-06-erik-18",
+   "date": "2027-01-06",
+   "person": "Erik",
+   "kind": "Studio",
+   "start": 18,
+   "end": 20,
+   "hours": 2
+  },
+  {
+   "id": "2027-01-07-lina-8",
+   "date": "2027-01-07",
+   "person": "Lina",
+   "kind": "Studio",
+   "start": 8,
+   "end": 14,
+   "hours": 6
+  },
+  {
+   "id": "2027-01-07-lou-8",
+   "date": "2027-01-07",
+   "person": "Lou",
+   "kind": "Studio",
+   "start": 8,
+   "end": 14,
+   "hours": 6
+  },
+  {
+   "id": "2027-01-07-lina-14-schulung",
+   "date": "2027-01-07",
+   "person": "Lina",
+   "kind": "Schulung",
+   "start": 14,
+   "end": 16,
+   "hours": 2
+  },
+  {
+   "id": "2027-01-07-lou-14-schulung",
+   "date": "2027-01-07",
+   "person": "Lou",
+   "kind": "Schulung",
+   "start": 14,
+   "end": 16,
+   "hours": 2
+  },
+  {
+   "id": "2027-01-07-samuel-14",
+   "date": "2027-01-07",
+   "person": "Samuel",
+   "kind": "Studio",
+   "start": 14,
+   "end": 21,
+   "hours": 7
+  },
+  {
+   "id": "2027-01-07-tina-14-schulung",
+   "date": "2027-01-07",
+   "person": "Tina",
+   "kind": "Schulung",
+   "start": 14,
+   "end": 16,
+   "hours": 2
+  },
+  {
+   "id": "2027-01-07-tina-18",
+   "date": "2027-01-07",
+   "person": "Tina",
+   "kind": "Studio",
+   "start": 18,
+   "end": 20,
+   "hours": 2
+  },
+  {
+   "id": "2027-01-08-lou-8",
+   "date": "2027-01-08",
+   "person": "Lou",
+   "kind": "Studio",
+   "start": 8,
+   "end": 15,
+   "hours": 7
+  },
+  {
+   "id": "2027-01-08-erik-915",
+   "date": "2027-01-08",
+   "person": "Erik",
+   "kind": "Studio",
+   "start": 9.25,
+   "end": 10.25,
+   "hours": 1.0
+  },
+  {
+   "id": "2027-01-08-samuel-15",
+   "date": "2027-01-08",
+   "person": "Samuel",
+   "kind": "Studio",
+   "start": 15,
+   "end": 21,
+   "hours": 6
+  },
+  {
+   "id": "2027-01-09-erik-10",
+   "date": "2027-01-09",
+   "person": "Erik",
+   "kind": "Studio",
+   "start": 10,
+   "end": 15,
+   "hours": 5
+  },
+  {
+   "id": "2027-01-09-leon-10-five",
+   "date": "2027-01-09",
+   "person": "Leon",
+   "kind": "Five-Schulung",
+   "start": 10,
+   "end": 14,
+   "hours": 4
+  },
+  {
+   "id": "2027-01-09-lina-10-five",
+   "date": "2027-01-09",
+   "person": "Lina",
+   "kind": "Five-Schulung",
+   "start": 10,
+   "end": 14,
+   "hours": 4
+  },
+  {
+   "id": "2027-01-09-lou-10-five",
+   "date": "2027-01-09",
+   "person": "Lou",
+   "kind": "Five-Schulung",
+   "start": 10,
+   "end": 14,
+   "hours": 4
+  },
+  {
+   "id": "2027-01-09-samuel-10-five",
+   "date": "2027-01-09",
+   "person": "Samuel",
+   "kind": "Five-Schulung",
+   "start": 10,
+   "end": 14,
+   "hours": 4
+  },
+  {
+   "id": "2027-01-09-tina-10-five",
+   "date": "2027-01-09",
+   "person": "Tina",
+   "kind": "Five-Schulung",
+   "start": 10,
+   "end": 14,
+   "hours": 4
+  },
+  {
+   "id": "2027-01-10-lina-10",
+   "date": "2027-01-10",
+   "person": "Lina",
+   "kind": "Studio",
+   "start": 10,
+   "end": 15,
+   "hours": 5
+  },
+  {
+   "id": "2027-01-10-tina-10",
+   "date": "2027-01-10",
+   "person": "Tina",
+   "kind": "Studio",
+   "start": 10,
+   "end": 11,
+   "hours": 1
+  },
+  {
+   "id": "2027-01-11-samuel-8",
+   "date": "2027-01-11",
+   "person": "Samuel",
+   "kind": "Studio",
+   "start": 8,
+   "end": 15,
+   "hours": 7
+  },
+  {
+   "id": "2027-01-11-erik-915",
+   "date": "2027-01-11",
+   "person": "Erik",
+   "kind": "Studio",
+   "start": 9.25,
+   "end": 10.25,
+   "hours": 1.0
+  },
+  {
+   "id": "2027-01-11-leon-15",
+   "date": "2027-01-11",
+   "person": "Leon",
+   "kind": "Studio",
+   "start": 15,
+   "end": 21,
+   "hours": 6
+  },
+  {
+   "id": "2027-01-11-lou-15",
+   "date": "2027-01-11",
+   "person": "Lou",
+   "kind": "Studio",
+   "start": 15,
+   "end": 21,
+   "hours": 6
+  },
+  {
+   "id": "2027-01-12-samuel-8",
+   "date": "2027-01-12",
+   "person": "Samuel",
+   "kind": "Studio",
+   "start": 8,
+   "end": 15,
+   "hours": 7
+  },
+  {
+   "id": "2027-01-12-erik-14-teammeeting",
+   "date": "2027-01-12",
+   "person": "Erik",
+   "kind": "Teammeeting",
+   "start": 14,
+   "end": 15,
+   "hours": 1
+  },
+  {
+   "id": "2027-01-12-leon-14-teammeeting",
+   "date": "2027-01-12",
+   "person": "Leon",
+   "kind": "Teammeeting",
+   "start": 14,
+   "end": 15,
+   "hours": 1
+  },
+  {
+   "id": "2027-01-12-lina-14-teammeeting",
+   "date": "2027-01-12",
+   "person": "Lina",
+   "kind": "Teammeeting",
+   "start": 14,
+   "end": 15,
+   "hours": 1
+  },
+  {
+   "id": "2027-01-12-lou-14-teammeeting",
+   "date": "2027-01-12",
+   "person": "Lou",
+   "kind": "Teammeeting",
+   "start": 14,
+   "end": 15,
+   "hours": 1
+  },
+  {
+   "id": "2027-01-12-lina-15",
+   "date": "2027-01-12",
+   "person": "Lina",
+   "kind": "Studio",
+   "start": 15,
+   "end": 21,
+   "hours": 6
+  },
+  {
+   "id": "2027-01-12-lou-15",
+   "date": "2027-01-12",
+   "person": "Lou",
+   "kind": "Studio",
+   "start": 15,
+   "end": 21,
+   "hours": 6
+  },
+  {
+   "id": "2027-01-13-lina-8",
+   "date": "2027-01-13",
+   "person": "Lina",
+   "kind": "Studio",
+   "start": 8,
+   "end": 15,
+   "hours": 7
+  },
+  {
+   "id": "2027-01-13-lou-8",
+   "date": "2027-01-13",
+   "person": "Lou",
+   "kind": "Studio",
+   "start": 8,
+   "end": 15,
+   "hours": 7
+  },
+  {
+   "id": "2027-01-13-leon-15",
+   "date": "2027-01-13",
+   "person": "Leon",
+   "kind": "Studio",
+   "start": 15,
+   "end": 21,
+   "hours": 6
+  },
+  {
+   "id": "2027-01-13-samuel-15",
+   "date": "2027-01-13",
+   "person": "Samuel",
+   "kind": "Studio",
+   "start": 15,
+   "end": 21,
+   "hours": 6
+  },
+  {
+   "id": "2027-01-14-lina-8",
+   "date": "2027-01-14",
+   "person": "Lina",
+   "kind": "Studio",
+   "start": 8,
+   "end": 14,
+   "hours": 6
+  },
+  {
+   "id": "2027-01-14-lou-8",
+   "date": "2027-01-14",
+   "person": "Lou",
+   "kind": "Studio",
+   "start": 8,
+   "end": 14,
+   "hours": 6
+  },
+  {
+   "id": "2027-01-14-lina-14-schulung",
+   "date": "2027-01-14",
+   "person": "Lina",
+   "kind": "Schulung",
+   "start": 14,
+   "end": 16,
+   "hours": 2
+  },
+  {
+   "id": "2027-01-14-lou-14-schulung",
+   "date": "2027-01-14",
+   "person": "Lou",
+   "kind": "Schulung",
+   "start": 14,
+   "end": 16,
+   "hours": 2
+  },
+  {
+   "id": "2027-01-14-samuel-14",
+   "date": "2027-01-14",
+   "person": "Samuel",
+   "kind": "Studio",
+   "start": 14,
+   "end": 21,
+   "hours": 7
+  },
+  {
+   "id": "2027-01-14-tina-14-schulung",
+   "date": "2027-01-14",
+   "person": "Tina",
+   "kind": "Schulung",
+   "start": 14,
+   "end": 16,
+   "hours": 2
+  },
+  {
+   "id": "2027-01-14-tina-18",
+   "date": "2027-01-14",
+   "person": "Tina",
+   "kind": "Studio",
+   "start": 18,
+   "end": 20,
+   "hours": 2
+  },
+  {
+   "id": "2027-01-15-lou-8",
+   "date": "2027-01-15",
+   "person": "Lou",
+   "kind": "Studio",
+   "start": 8,
+   "end": 15,
+   "hours": 7
+  },
+  {
+   "id": "2027-01-15-erik-915",
+   "date": "2027-01-15",
+   "person": "Erik",
+   "kind": "Studio",
+   "start": 9.25,
+   "end": 10.25,
+   "hours": 1.0
+  },
+  {
+   "id": "2027-01-15-lina-15",
+   "date": "2027-01-15",
+   "person": "Lina",
+   "kind": "Studio",
+   "start": 15,
+   "end": 21,
+   "hours": 6
+  },
+  {
+   "id": "2027-01-16-lina-10",
+   "date": "2027-01-16",
+   "person": "Lina",
+   "kind": "Studio",
+   "start": 10,
+   "end": 15,
+   "hours": 5
+  },
+  {
+   "id": "2027-01-17-samuel-10",
+   "date": "2027-01-17",
+   "person": "Samuel",
+   "kind": "Studio",
+   "start": 10,
+   "end": 15,
+   "hours": 5
+  },
+  {
+   "id": "2027-01-17-tina-10",
+   "date": "2027-01-17",
+   "person": "Tina",
+   "kind": "Studio",
+   "start": 10,
+   "end": 11,
+   "hours": 1
+  },
+  {
+   "id": "2027-01-18-samuel-8",
+   "date": "2027-01-18",
+   "person": "Samuel",
+   "kind": "Studio",
+   "start": 8,
+   "end": 15,
+   "hours": 7
+  },
+  {
+   "id": "2027-01-18-erik-915",
+   "date": "2027-01-18",
+   "person": "Erik",
+   "kind": "Studio",
+   "start": 9.25,
+   "end": 10.25,
+   "hours": 1.0
+  },
+  {
+   "id": "2027-01-18-leon-15",
+   "date": "2027-01-18",
+   "person": "Leon",
+   "kind": "Studio",
+   "start": 15,
+   "end": 21,
+   "hours": 6
+  },
+  {
+   "id": "2027-01-18-erik-18",
+   "date": "2027-01-18",
+   "person": "Erik",
+   "kind": "Studio",
+   "start": 18,
+   "end": 20,
+   "hours": 2
+  },
+  {
+   "id": "2027-01-19-lina-8",
+   "date": "2027-01-19",
+   "person": "Lina",
+   "kind": "Studio",
+   "start": 8,
+   "end": 15,
+   "hours": 7
+  },
+  {
+   "id": "2027-01-19-erik-14-teammeeting",
+   "date": "2027-01-19",
+   "person": "Erik",
+   "kind": "Teammeeting",
+   "start": 14,
+   "end": 15,
+   "hours": 1
+  },
+  {
+   "id": "2027-01-19-leon-14-teammeeting",
+   "date": "2027-01-19",
+   "person": "Leon",
+   "kind": "Teammeeting",
+   "start": 14,
+   "end": 15,
+   "hours": 1
+  },
+  {
+   "id": "2027-01-19-lou-14-teammeeting",
+   "date": "2027-01-19",
+   "person": "Lou",
+   "kind": "Teammeeting",
+   "start": 14,
+   "end": 15,
+   "hours": 1
+  },
+  {
+   "id": "2027-01-19-samuel-14-teammeeting",
+   "date": "2027-01-19",
+   "person": "Samuel",
+   "kind": "Teammeeting",
+   "start": 14,
+   "end": 15,
+   "hours": 1
+  },
+  {
+   "id": "2027-01-19-lou-15",
+   "date": "2027-01-19",
+   "person": "Lou",
+   "kind": "Studio",
+   "start": 15,
+   "end": 21,
+   "hours": 6
+  },
+  {
+   "id": "2027-01-19-samuel-15",
+   "date": "2027-01-19",
+   "person": "Samuel",
+   "kind": "Studio",
+   "start": 15,
+   "end": 21,
+   "hours": 6
+  },
+  {
+   "id": "2027-01-20-lou-8",
+   "date": "2027-01-20",
+   "person": "Lou",
+   "kind": "Studio",
+   "start": 8,
+   "end": 15,
+   "hours": 7
+  },
+  {
+   "id": "2027-01-20-samuel-8",
+   "date": "2027-01-20",
+   "person": "Samuel",
+   "kind": "Studio",
+   "start": 8,
+   "end": 15,
+   "hours": 7
+  },
+  {
+   "id": "2027-01-20-leon-15",
+   "date": "2027-01-20",
+   "person": "Leon",
+   "kind": "Studio",
+   "start": 15,
+   "end": 21,
+   "hours": 6
+  },
+  {
+   "id": "2027-01-20-lina-15",
+   "date": "2027-01-20",
+   "person": "Lina",
+   "kind": "Studio",
+   "start": 15,
+   "end": 21,
+   "hours": 6
+  },
+  {
+   "id": "2027-01-21-lina-8",
+   "date": "2027-01-21",
+   "person": "Lina",
+   "kind": "Studio",
+   "start": 8,
+   "end": 14,
+   "hours": 6
+  },
+  {
+   "id": "2027-01-21-lou-8",
+   "date": "2027-01-21",
+   "person": "Lou",
+   "kind": "Studio",
+   "start": 8,
+   "end": 14,
+   "hours": 6
+  },
+  {
+   "id": "2027-01-21-lina-14-schulung",
+   "date": "2027-01-21",
+   "person": "Lina",
+   "kind": "Schulung",
+   "start": 14,
+   "end": 16,
+   "hours": 2
+  },
+  {
+   "id": "2027-01-21-lou-14-schulung",
+   "date": "2027-01-21",
+   "person": "Lou",
+   "kind": "Schulung",
+   "start": 14,
+   "end": 16,
+   "hours": 2
+  },
+  {
+   "id": "2027-01-21-samuel-14",
+   "date": "2027-01-21",
+   "person": "Samuel",
+   "kind": "Studio",
+   "start": 14,
+   "end": 21,
+   "hours": 7
+  },
+  {
+   "id": "2027-01-21-tina-14-schulung",
+   "date": "2027-01-21",
+   "person": "Tina",
+   "kind": "Schulung",
+   "start": 14,
+   "end": 16,
+   "hours": 2
+  },
+  {
+   "id": "2027-01-21-tina-18",
+   "date": "2027-01-21",
+   "person": "Tina",
+   "kind": "Studio",
+   "start": 18,
+   "end": 20,
+   "hours": 2
+  },
+  {
+   "id": "2027-01-22-lou-8",
+   "date": "2027-01-22",
+   "person": "Lou",
+   "kind": "Studio",
+   "start": 8,
+   "end": 15,
+   "hours": 7
+  },
+  {
+   "id": "2027-01-22-erik-915",
+   "date": "2027-01-22",
+   "person": "Erik",
+   "kind": "Studio",
+   "start": 9.25,
+   "end": 10.25,
+   "hours": 1.0
+  },
+  {
+   "id": "2027-01-22-lina-15",
+   "date": "2027-01-22",
+   "person": "Lina",
+   "kind": "Studio",
+   "start": 15,
+   "end": 21,
+   "hours": 6
+  },
+  {
+   "id": "2027-01-23-lou-10",
+   "date": "2027-01-23",
+   "person": "Lou",
+   "kind": "Studio",
+   "start": 10,
+   "end": 15,
+   "hours": 5
+  },
+  {
+   "id": "2027-01-24-samuel-10",
+   "date": "2027-01-24",
+   "person": "Samuel",
+   "kind": "Studio",
+   "start": 10,
+   "end": 15,
+   "hours": 5
+  },
+  {
+   "id": "2027-01-24-tina-10",
+   "date": "2027-01-24",
+   "person": "Tina",
+   "kind": "Studio",
+   "start": 10,
+   "end": 11,
+   "hours": 1
+  },
+  {
+   "id": "2027-01-25-samuel-8",
+   "date": "2027-01-25",
+   "person": "Samuel",
+   "kind": "Studio",
+   "start": 8,
+   "end": 15,
+   "hours": 7
+  },
+  {
+   "id": "2027-01-25-erik-915",
+   "date": "2027-01-25",
+   "person": "Erik",
+   "kind": "Studio",
+   "start": 9.25,
+   "end": 10.25,
+   "hours": 1.0
+  },
+  {
+   "id": "2027-01-25-leon-15",
+   "date": "2027-01-25",
+   "person": "Leon",
+   "kind": "Studio",
+   "start": 15,
+   "end": 21,
+   "hours": 6
+  },
+  {
+   "id": "2027-01-25-lina-15",
+   "date": "2027-01-25",
+   "person": "Lina",
+   "kind": "Studio",
+   "start": 15,
+   "end": 21,
+   "hours": 6
+  },
+  {
+   "id": "2027-01-26-lina-8",
+   "date": "2027-01-26",
+   "person": "Lina",
+   "kind": "Studio",
+   "start": 8,
+   "end": 15,
+   "hours": 7
+  },
+  {
+   "id": "2027-01-26-erik-14-teammeeting",
+   "date": "2027-01-26",
+   "person": "Erik",
+   "kind": "Teammeeting",
+   "start": 14,
+   "end": 15,
+   "hours": 1
+  },
+  {
+   "id": "2027-01-26-leon-14-teammeeting",
+   "date": "2027-01-26",
+   "person": "Leon",
+   "kind": "Teammeeting",
+   "start": 14,
+   "end": 15,
+   "hours": 1
+  },
+  {
+   "id": "2027-01-26-lou-14-teammeeting",
+   "date": "2027-01-26",
+   "person": "Lou",
+   "kind": "Teammeeting",
+   "start": 14,
+   "end": 15,
+   "hours": 1
+  },
+  {
+   "id": "2027-01-26-samuel-14-teammeeting",
+   "date": "2027-01-26",
+   "person": "Samuel",
+   "kind": "Teammeeting",
+   "start": 14,
+   "end": 15,
+   "hours": 1
+  },
+  {
+   "id": "2027-01-26-lou-15",
+   "date": "2027-01-26",
+   "person": "Lou",
+   "kind": "Studio",
+   "start": 15,
+   "end": 21,
+   "hours": 6
+  },
+  {
+   "id": "2027-01-26-samuel-15",
+   "date": "2027-01-26",
+   "person": "Samuel",
+   "kind": "Studio",
+   "start": 15,
+   "end": 21,
+   "hours": 6
+  },
+  {
+   "id": "2027-01-27-lina-8",
+   "date": "2027-01-27",
+   "person": "Lina",
+   "kind": "Studio",
+   "start": 8,
+   "end": 15,
+   "hours": 7
+  },
+  {
+   "id": "2027-01-27-lou-8",
+   "date": "2027-01-27",
+   "person": "Lou",
+   "kind": "Studio",
+   "start": 8,
+   "end": 15,
+   "hours": 7
+  },
+  {
+   "id": "2027-01-27-leon-15",
+   "date": "2027-01-27",
+   "person": "Leon",
+   "kind": "Studio",
+   "start": 15,
+   "end": 21,
+   "hours": 6
+  },
+  {
+   "id": "2027-01-27-samuel-15",
+   "date": "2027-01-27",
+   "person": "Samuel",
+   "kind": "Studio",
+   "start": 15,
+   "end": 21,
+   "hours": 6
+  },
+  {
+   "id": "2027-01-28-lina-8",
+   "date": "2027-01-28",
+   "person": "Lina",
+   "kind": "Studio",
+   "start": 8,
+   "end": 14,
+   "hours": 6
+  },
+  {
+   "id": "2027-01-28-samuel-8",
+   "date": "2027-01-28",
+   "person": "Samuel",
+   "kind": "Studio",
+   "start": 8,
+   "end": 16,
+   "hours": 8
+  },
+  {
+   "id": "2027-01-28-lina-14-schulung",
+   "date": "2027-01-28",
+   "person": "Lina",
+   "kind": "Schulung",
+   "start": 14,
+   "end": 16,
+   "hours": 2
+  },
+  {
+   "id": "2027-01-28-lou-14-schulung",
+   "date": "2027-01-28",
+   "person": "Lou",
+   "kind": "Schulung",
+   "start": 14,
+   "end": 16,
+   "hours": 2
+  },
+  {
+   "id": "2027-01-28-tina-14-schulung",
+   "date": "2027-01-28",
+   "person": "Tina",
+   "kind": "Schulung",
+   "start": 14,
+   "end": 16,
+   "hours": 2
+  },
+  {
+   "id": "2027-01-28-lou-16",
+   "date": "2027-01-28",
+   "person": "Lou",
+   "kind": "Studio",
+   "start": 16,
+   "end": 21,
+   "hours": 5
+  },
+  {
+   "id": "2027-01-28-tina-18",
+   "date": "2027-01-28",
+   "person": "Tina",
+   "kind": "Studio",
+   "start": 18,
+   "end": 20,
+   "hours": 2
+  },
+  {
+   "id": "2027-01-29-lou-8",
+   "date": "2027-01-29",
+   "person": "Lou",
+   "kind": "Studio",
+   "start": 8,
+   "end": 15,
+   "hours": 7
+  },
+  {
+   "id": "2027-01-29-erik-915",
+   "date": "2027-01-29",
+   "person": "Erik",
+   "kind": "Studio",
+   "start": 9.25,
+   "end": 10.25,
+   "hours": 1.0
+  },
+  {
+   "id": "2027-01-29-lina-15",
+   "date": "2027-01-29",
+   "person": "Lina",
+   "kind": "Studio",
+   "start": 15,
+   "end": 21,
+   "hours": 6
+  },
+  {
+   "id": "2027-01-30-lou-10",
+   "date": "2027-01-30",
+   "person": "Lou",
+   "kind": "Studio",
+   "start": 10,
+   "end": 15,
+   "hours": 5
+  },
+  {
+   "id": "2027-01-31-samuel-10",
+   "date": "2027-01-31",
+   "person": "Samuel",
+   "kind": "Studio",
+   "start": 10,
+   "end": 15,
+   "hours": 5
+  },
+  {
+   "id": "2027-01-31-tina-10",
+   "date": "2027-01-31",
+   "person": "Tina",
+   "kind": "Studio",
+   "start": 10,
+   "end": 11,
+   "hours": 1
   }
  ],
  "events": [
@@ -3141,6 +4254,473 @@
    "people": [],
    "start": 18,
    "end": 20
+  },
+  {
+   "id": "2027-01-03-kurs-10-tina",
+   "date": "2027-01-03",
+   "category": "kurs",
+   "title": "Kurs",
+   "people": [
+    "Tina"
+   ],
+   "start": 10,
+   "end": 11
+  },
+  {
+   "id": "2027-01-04-kurs-915-samuel",
+   "date": "2027-01-04",
+   "category": "kurs",
+   "title": "Kurs",
+   "people": [
+    "Samuel"
+   ],
+   "start": 9.25,
+   "end": 10.25
+  },
+  {
+   "id": "2027-01-04-kurs-18-leon",
+   "date": "2027-01-04",
+   "category": "kurs",
+   "title": "Kurse",
+   "people": [
+    "Leon"
+   ],
+   "start": 18,
+   "end": 20
+  },
+  {
+   "id": "2027-01-05-meeting-14-lou-lina-samuel-leon-erik",
+   "date": "2027-01-05",
+   "category": "meeting",
+   "title": "Teammeeting",
+   "people": [
+    "Lou",
+    "Lina",
+    "Samuel",
+    "Leon",
+    "Erik"
+   ],
+   "start": 14,
+   "end": 15
+  },
+  {
+   "id": "2027-01-05-kurs-18-lou",
+   "date": "2027-01-05",
+   "category": "kurs",
+   "title": "Kurse",
+   "people": [
+    "Lou"
+   ],
+   "start": 18,
+   "end": 20
+  },
+  {
+   "id": "2027-01-06-kurs-915-lou",
+   "date": "2027-01-06",
+   "category": "kurs",
+   "title": "Kurs",
+   "people": [
+    "Lou"
+   ],
+   "start": 9.25,
+   "end": 10.25
+  },
+  {
+   "id": "2027-01-06-kurs-18-leon",
+   "date": "2027-01-06",
+   "category": "kurs",
+   "title": "Kurse",
+   "people": [
+    "Leon"
+   ],
+   "start": 18,
+   "end": 20
+  },
+  {
+   "id": "2027-01-07-kurs-915-lina",
+   "date": "2027-01-07",
+   "category": "kurs",
+   "title": "Kurs",
+   "people": [
+    "Lina"
+   ],
+   "start": 9.25,
+   "end": 10.25
+  },
+  {
+   "id": "2027-01-07-kurs-18-tina",
+   "date": "2027-01-07",
+   "category": "kurs",
+   "title": "Kurse",
+   "people": [
+    "Tina"
+   ],
+   "start": 18,
+   "end": 20
+  },
+  {
+   "id": "2027-01-08-kurs-915-lou",
+   "date": "2027-01-08",
+   "category": "kurs",
+   "title": "Kurs",
+   "people": [
+    "Lou"
+   ],
+   "start": 9.25,
+   "end": 10.25
+  },
+  {
+   "id": "2027-01-10-kurs-10-tina",
+   "date": "2027-01-10",
+   "category": "kurs",
+   "title": "Kurs",
+   "people": [
+    "Tina"
+   ],
+   "start": 10,
+   "end": 11
+  },
+  {
+   "id": "2027-01-11-kurs-915-samuel",
+   "date": "2027-01-11",
+   "category": "kurs",
+   "title": "Kurs",
+   "people": [
+    "Samuel"
+   ],
+   "start": 9.25,
+   "end": 10.25
+  },
+  {
+   "id": "2027-01-11-kurs-18-leon",
+   "date": "2027-01-11",
+   "category": "kurs",
+   "title": "Kurse",
+   "people": [
+    "Leon"
+   ],
+   "start": 18,
+   "end": 20
+  },
+  {
+   "id": "2027-01-12-meeting-14-lou-lina-samuel-leon-erik",
+   "date": "2027-01-12",
+   "category": "meeting",
+   "title": "Teammeeting",
+   "people": [
+    "Lou",
+    "Lina",
+    "Samuel",
+    "Leon",
+    "Erik"
+   ],
+   "start": 14,
+   "end": 15
+  },
+  {
+   "id": "2027-01-12-kurs-18-lou",
+   "date": "2027-01-12",
+   "category": "kurs",
+   "title": "Kurse",
+   "people": [
+    "Lou"
+   ],
+   "start": 18,
+   "end": 20
+  },
+  {
+   "id": "2027-01-13-kurs-915-lou",
+   "date": "2027-01-13",
+   "category": "kurs",
+   "title": "Kurs",
+   "people": [
+    "Lou"
+   ],
+   "start": 9.25,
+   "end": 10.25
+  },
+  {
+   "id": "2027-01-13-kurs-18-leon",
+   "date": "2027-01-13",
+   "category": "kurs",
+   "title": "Kurse",
+   "people": [
+    "Leon"
+   ],
+   "start": 18,
+   "end": 20
+  },
+  {
+   "id": "2027-01-14-kurs-915-lina",
+   "date": "2027-01-14",
+   "category": "kurs",
+   "title": "Kurs",
+   "people": [
+    "Lina"
+   ],
+   "start": 9.25,
+   "end": 10.25
+  },
+  {
+   "id": "2027-01-14-kurs-18-tina",
+   "date": "2027-01-14",
+   "category": "kurs",
+   "title": "Kurse",
+   "people": [
+    "Tina"
+   ],
+   "start": 18,
+   "end": 20
+  },
+  {
+   "id": "2027-01-15-kurs-915-lou",
+   "date": "2027-01-15",
+   "category": "kurs",
+   "title": "Kurs",
+   "people": [
+    "Lou"
+   ],
+   "start": 9.25,
+   "end": 10.25
+  },
+  {
+   "id": "2027-01-17-kurs-10-tina",
+   "date": "2027-01-17",
+   "category": "kurs",
+   "title": "Kurs",
+   "people": [
+    "Tina"
+   ],
+   "start": 10,
+   "end": 11
+  },
+  {
+   "id": "2027-01-18-kurs-915-samuel",
+   "date": "2027-01-18",
+   "category": "kurs",
+   "title": "Kurs",
+   "people": [
+    "Samuel"
+   ],
+   "start": 9.25,
+   "end": 10.25
+  },
+  {
+   "id": "2027-01-18-kurs-18-leon",
+   "date": "2027-01-18",
+   "category": "kurs",
+   "title": "Kurse",
+   "people": [
+    "Leon"
+   ],
+   "start": 18,
+   "end": 20
+  },
+  {
+   "id": "2027-01-19-meeting-14-lou-lina-samuel-leon-erik",
+   "date": "2027-01-19",
+   "category": "meeting",
+   "title": "Teammeeting",
+   "people": [
+    "Lou",
+    "Lina",
+    "Samuel",
+    "Leon",
+    "Erik"
+   ],
+   "start": 14,
+   "end": 15
+  },
+  {
+   "id": "2027-01-19-kurs-18-lou",
+   "date": "2027-01-19",
+   "category": "kurs",
+   "title": "Kurse",
+   "people": [
+    "Lou"
+   ],
+   "start": 18,
+   "end": 20
+  },
+  {
+   "id": "2027-01-20-kurs-915-lou",
+   "date": "2027-01-20",
+   "category": "kurs",
+   "title": "Kurs",
+   "people": [
+    "Lou"
+   ],
+   "start": 9.25,
+   "end": 10.25
+  },
+  {
+   "id": "2027-01-20-kurs-18-leon",
+   "date": "2027-01-20",
+   "category": "kurs",
+   "title": "Kurse",
+   "people": [
+    "Leon"
+   ],
+   "start": 18,
+   "end": 20
+  },
+  {
+   "id": "2027-01-21-kurs-915-lina",
+   "date": "2027-01-21",
+   "category": "kurs",
+   "title": "Kurs",
+   "people": [
+    "Lina"
+   ],
+   "start": 9.25,
+   "end": 10.25
+  },
+  {
+   "id": "2027-01-21-kurs-18-tina",
+   "date": "2027-01-21",
+   "category": "kurs",
+   "title": "Kurse",
+   "people": [
+    "Tina"
+   ],
+   "start": 18,
+   "end": 20
+  },
+  {
+   "id": "2027-01-22-kurs-915-lou",
+   "date": "2027-01-22",
+   "category": "kurs",
+   "title": "Kurs",
+   "people": [
+    "Lou"
+   ],
+   "start": 9.25,
+   "end": 10.25
+  },
+  {
+   "id": "2027-01-24-kurs-10-tina",
+   "date": "2027-01-24",
+   "category": "kurs",
+   "title": "Kurs",
+   "people": [
+    "Tina"
+   ],
+   "start": 10,
+   "end": 11
+  },
+  {
+   "id": "2027-01-25-kurs-915-samuel",
+   "date": "2027-01-25",
+   "category": "kurs",
+   "title": "Kurs",
+   "people": [
+    "Samuel"
+   ],
+   "start": 9.25,
+   "end": 10.25
+  },
+  {
+   "id": "2027-01-25-kurs-18-leon",
+   "date": "2027-01-25",
+   "category": "kurs",
+   "title": "Kurse",
+   "people": [
+    "Leon"
+   ],
+   "start": 18,
+   "end": 20
+  },
+  {
+   "id": "2027-01-26-meeting-14-lou-lina-samuel-leon-erik",
+   "date": "2027-01-26",
+   "category": "meeting",
+   "title": "Teammeeting",
+   "people": [
+    "Lou",
+    "Lina",
+    "Samuel",
+    "Leon",
+    "Erik"
+   ],
+   "start": 14,
+   "end": 15
+  },
+  {
+   "id": "2027-01-26-kurs-18-lou",
+   "date": "2027-01-26",
+   "category": "kurs",
+   "title": "Kurse",
+   "people": [
+    "Lou"
+   ],
+   "start": 18,
+   "end": 20
+  },
+  {
+   "id": "2027-01-27-kurs-915-lou",
+   "date": "2027-01-27",
+   "category": "kurs",
+   "title": "Kurs",
+   "people": [
+    "Lou"
+   ],
+   "start": 9.25,
+   "end": 10.25
+  },
+  {
+   "id": "2027-01-27-kurs-18-leon",
+   "date": "2027-01-27",
+   "category": "kurs",
+   "title": "Kurse",
+   "people": [
+    "Leon"
+   ],
+   "start": 18,
+   "end": 20
+  },
+  {
+   "id": "2027-01-28-kurs-915-lina",
+   "date": "2027-01-28",
+   "category": "kurs",
+   "title": "Kurs",
+   "people": [
+    "Lina"
+   ],
+   "start": 9.25,
+   "end": 10.25
+  },
+  {
+   "id": "2027-01-28-kurs-18-tina",
+   "date": "2027-01-28",
+   "category": "kurs",
+   "title": "Kurse",
+   "people": [
+    "Tina"
+   ],
+   "start": 18,
+   "end": 20
+  },
+  {
+   "id": "2027-01-29-kurs-915-lou",
+   "date": "2027-01-29",
+   "category": "kurs",
+   "title": "Kurs",
+   "people": [
+    "Lou"
+   ],
+   "start": 9.25,
+   "end": 10.25
+  },
+  {
+   "id": "2027-01-31-kurs-10-tina",
+   "date": "2027-01-31",
+   "category": "kurs",
+   "title": "Kurs",
+   "people": [
+    "Tina"
+   ],
+   "start": 10,
+   "end": 11
   }
  ],
  "closures": [
@@ -3159,6 +4739,10 @@
   {
    "date": "2026-12-31",
    "label": "Silvester"
+  },
+  {
+   "date": "2027-01-01",
+   "label": "Neujahr"
   }
  ]
 }

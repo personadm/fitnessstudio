@@ -10,6 +10,7 @@ const PERSON_COLORS: Record<string, string> = {
   Erik: "#8C3D5A",
   Falk: "#B5400F",
   "Lina Wessling": "#7A5C10",
+  Tina: "#4F6B2A",
 };
 const FALLBACK_COLORS = ["#3D4F8C", "#8C3D5A", "#4F6B2A"];
 
@@ -40,6 +41,8 @@ export const KIND_STYLES: Record<ShiftKind, KindStyle> = {
   Schule: { label: "Schule", short: "Schule", isFloor: false },
   Ahaus: { label: "Ahaus (extern)", short: "Ahaus", isFloor: false },
   "Five-Schulung": { label: "Five-Schulung", short: "Schulung", isFloor: false },
+  Schulung: { label: "Schulung", short: "Schulung", isFloor: false },
+  Teammeeting: { label: "Teammeeting (außerhalb der Schicht)", short: "Meeting", isFloor: false },
   Feiertag: { label: "Feiertag/Schließtag", short: "Frei", isFloor: false },
 };
 
