@@ -41,8 +41,8 @@ export const KIND_STYLES: Record<ShiftKind, KindStyle> = {
   Schule: { label: "Schule", short: "Schule", isFloor: false },
   Ahaus: { label: "Ahaus (extern)", short: "Ahaus", isFloor: false },
   "Five-Schulung": { label: "Five-Schulung", short: "Schulung", isFloor: false },
-  Schulung: { label: "Schulung", short: "Schulung", isFloor: false },
-  Teammeeting: { label: "Teammeeting (außerhalb der Schicht)", short: "Meeting", isFloor: false },
+  Schulung: { label: "Schulung (Arbeitszeit)", short: "Schulung", isFloor: false },
+  Teammeeting: { label: "Teammeeting (Arbeitszeit)", short: "Meeting", isFloor: false },
   Feiertag: { label: "Feiertag/Schließtag", short: "Frei", isFloor: false },
 };
 

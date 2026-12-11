@@ -3,6 +3,7 @@ import rawKonten from "./konten-data.json";
 import { isWeekend } from "./calendar";
 import { periodFor } from "./periods";
 import { SHIFT_KINDS, type ShiftKind, type TeamPlan } from "./plan";
+import { roleOn } from "./roles";
 
 /**
  * Stundenkonten, Kosten und Lou-Historie für die Leitungs-Ansicht.
@@ -161,9 +162,11 @@ export function buildAccounts(plan: TeamPlan): AccountsOverview {
   const rows = plan.people.flatMap((person) => {
     const opening = konten.openingBalances.find((b) => b.person === person.name);
     const wage = konten.wagesEUR[person.name] ?? null;
-    const hasAccount = Boolean(opening);
 
     return months.reduce<MonthAccount[]>((acc, m) => {
+      // Das Konto beginnt nach dem Stichtag des Anfangsbestands (Leon z. B. erst im Januar 2027)
+      const hasAccount = opening !== undefined && opening.date < `${m}-01`;
+      const role = roleOn(person, `${m}-01`);
       const isActive = !person.inactiveFrom || person.inactiveFrom > `${m}-01`;
       const shifts = plan.shifts.filter((s) => s.person === person.name && s.date.startsWith(m));
       if (!isActive || (!hasAccount && shifts.length === 0)) return acc;
@@ -174,7 +177,7 @@ export function buildAccounts(plan: TeamPlan): AccountsOverview {
           ...acc,
           {
             person: person.name,
-            role: person.role,
+            role,
             month: m,
             openingHours: previous?.closingHours ?? opening?.hours ?? null,
             creditedHours: 0,
@@ -213,7 +216,7 @@ export function buildAccounts(plan: TeamPlan): AccountsOverview {
 
       const base = {
         person: person.name,
-        role: person.role,
+        role,
         month: m,
         openingHours,
         creditedHours,

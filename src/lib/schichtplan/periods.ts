@@ -2,8 +2,9 @@
  * Öffnungszeiten, Schichtraster und feste Dienste je Zeitraum.
  *
  * Bis Dezember 2026: Mo–Fr 9–22 Uhr, Schichtwechsel 15 Uhr, 20:15-Regel.
- * Ab Januar 2027: Mo–Fr 8–21 Uhr, Schichten 8–15 und 15–21 Uhr, feste
- * Kursdienste und freie Tage rund um die Wochenendschicht.
+ * Ab Januar 2027: Mo–Fr 8–21 Uhr, Schichten 8–15 und 15–21 bzw. 15–20:15 Uhr,
+ * feste Kursdienste, Vormittage doppelt besetzt, Fr + Sa frei vor der
+ * Sonntagsschicht.
  */
 
 export interface Interval {
@@ -39,8 +40,10 @@ export interface SchedulePeriod {
   fixedShifts: readonly FixedShift[];
   /** Personen, die nur zu ihren festen Diensten im Studio sind */
   fixedOnly: readonly string[];
-  /** Wer sonntags arbeitet, hat Fr + Sa frei; wer samstags arbeitet, So + Mo */
-  hasWeekendRest: boolean;
+  /** Wer sonntags arbeitet, hat Freitag und Samstag davor frei */
+  hasSundayRest: boolean;
+  /** Zeit, in der wochentags mindestens zwei Personen im Studio sind (0 = Sonntag … 6 = Samstag) */
+  doubleStaffed: Readonly<Partial<Record<number, Interval>>>;
 }
 
 const UNTIL_2026: SchedulePeriod = {
@@ -70,7 +73,8 @@ const UNTIL_2026: SchedulePeriod = {
   ],
   fixedShifts: [{ person: "Leon", weekday: 1, start: 15, end: 22 }],
   fixedOnly: ["Leon"],
-  hasWeekendRest: false,
+  hasSundayRest: false,
+  doubleStaffed: {},
 };
 
 const FROM_2027: SchedulePeriod = {
@@ -79,16 +83,18 @@ const FROM_2027: SchedulePeriod = {
   weekdayOpen: { start: 8, end: 21 },
   weekendOpen: { start: 10, end: 15 },
   closingEnd: 21,
-  earlyEnd: null,
+  earlyEnd: 20.25,
   weekdayShifts: [
     { start: 8, end: 15 },
     { start: 15, end: 21 },
+    { start: 15, end: 20.25 },
   ],
   // Donnerstags Schulung 14–16 Uhr: Frühdienst bis 14 bzw. Spätdienst ab 14 Uhr
   shiftsByWeekday: {
     4: [
       { start: 8, end: 15 },
       { start: 15, end: 21 },
+      { start: 15, end: 20.25 },
       { start: 8, end: 14 },
       { start: 14, end: 21 },
       { start: 8, end: 16 },
@@ -110,8 +116,16 @@ const FROM_2027: SchedulePeriod = {
     { person: "Lou", weekday: 5, start: 8, end: 15 },
     { person: "Tina", weekday: 0, start: 10, end: 11, until: "2027-01-31" },
   ],
-  fixedOnly: ["Leon", "Tina"],
-  hasWeekendRest: true,
+  fixedOnly: ["Tina"],
+  hasSundayRest: true,
+  // Donnerstags ab 14 Uhr sind zwei in der Schulung – doppelt nur bis 14 Uhr
+  doubleStaffed: {
+    1: { start: 8, end: 15 },
+    2: { start: 8, end: 15 },
+    3: { start: 8, end: 15 },
+    4: { start: 8, end: 14 },
+    5: { start: 8, end: 15 },
+  },
 };
 
 export const SCHEDULE_PERIODS: readonly SchedulePeriod[] = [UNTIL_2026, FROM_2027];

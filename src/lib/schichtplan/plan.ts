@@ -47,6 +47,8 @@ const personSchema = z.object({
   inactiveFrom: isoDate.nullable(),
   /** Zeiträume, in denen die Person nicht in diesem Studio eingesetzt ist */
   unavailable: z.array(z.object({ from: isoDate, to: isoDate, reason: z.string().min(1) })).default([]),
+  /** Rollenwechsel, z. B. Leon ab 01.01.2027 im Stammteam; `role` ist die Rolle davor */
+  roleChanges: z.array(z.object({ from: isoDate, role: z.string().min(1) })).default([]),
 });
 
 const shiftSchema = z

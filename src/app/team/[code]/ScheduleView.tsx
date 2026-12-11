@@ -20,6 +20,7 @@ import type { Finding } from "@/lib/schichtplan/checks";
 import type { AccountsOverview } from "@/lib/schichtplan/konten";
 import type { Shift, TeamPlan } from "@/lib/schichtplan/plan";
 import { buildPlanIndex, clampToPlan, isInPlan, totalsFor } from "@/lib/schichtplan/planIndex";
+import { roleOn } from "@/lib/schichtplan/roles";
 import { LEITUNG_VIEWS, PLAN_VIEWS, type ViewMode, isPlanView } from "@/lib/schichtplan/views";
 import { KontenView } from "./KontenView";
 import { ListView } from "./ListView";
@@ -64,7 +65,9 @@ export function ScheduleView({ plan, today, initialView, initialDate, leitung }:
   const activeMonth = isPlan && view !== "tag" && months.includes(weekMonth) ? weekMonth : focusDate.slice(0, 7);
   const monthDays = [...index.shiftsByDate.keys()].filter((d) => d.startsWith(activeMonth));
 
-  const scheduled = plan.people.filter((p) =>
+  // Rollen so, wie sie in der angezeigten Woche gelten (Leon ab Januar 2027 im Stammteam)
+  const people = plan.people.map((p) => ({ ...p, role: roleOn(p, weekStart) }));
+  const scheduled = people.filter((p) =>
     days.some((d) => (index.shiftsByDate.get(d) ?? []).some((s) => s.person === p.name)),
   );
   const lanes = scheduled.filter((p) => !hidden.includes(p.name));
@@ -74,7 +77,7 @@ export function ScheduleView({ plan, today, initialView, initialDate, leitung }:
     .map((c) => ({ key: `zu-${c.date}`, text: `${weekdayShort(c.date)} ${formatDate(c.date)}: Studio geschlossen (${c.label})` }));
   const away = [
     ...closed,
-    ...plan.people.flatMap((p) =>
+    ...people.flatMap((p) =>
       p.unavailable
         .filter((u) => days.some((d) => d >= u.from && d <= u.to))
         .map((u) => ({
@@ -146,7 +149,7 @@ export function ScheduleView({ plan, today, initialView, initialDate, leitung }:
             onToday={() => setFocusDate(clampToPlan(index, today))}
             isTodayInPlan={isInPlan(index, today)}
             people={scheduled}
-            allPeople={plan.people}
+            allPeople={people}
             hidden={hidden}
             onToggle={(name) =>
               setHidden((h) => (h.includes(name) ? h.filter((n) => n !== name) : [...h, name]))
@@ -183,7 +186,7 @@ export function ScheduleView({ plan, today, initialView, initialDate, leitung }:
         {isPlan && (
           <Totals
             people={lanes}
-            allPeople={plan.people}
+            allPeople={people}
             weekDaysList={view === "tag" ? weekDays(weekStart) : days}
             monthDays={monthDays}
             activeMonth={activeMonth}
@@ -193,11 +196,11 @@ export function ScheduleView({ plan, today, initialView, initialDate, leitung }:
 
         <div className="mt-4">
           {view === "konten" && leitung ? (
-            <KontenView accounts={leitung.accounts} month={activeMonth} people={plan.people} />
+            <KontenView accounts={leitung.accounts} month={activeMonth} people={people} />
           ) : view === "pruefung" && leitung ? (
             <PruefungView findings={leitung.findings} notes={leitung.accounts.planningNotes} month={activeMonth} />
           ) : view === "liste" ? (
-            <ListView days={days} people={plan.people} hidden={hidden} index={index} today={today} onSelect={setSelected} />
+            <ListView days={days} people={people} hidden={hidden} index={index} today={today} onSelect={setSelected} />
           ) : lanes.length === 0 && days.every((d) => isInPlan(index, d)) ? (
             <p className="rounded-2xl border border-dashed border-ink/25 px-5 py-10 text-center text-sm text-muted">
               Niemand eingeplant oder alle Personen ausgeblendet.
@@ -230,8 +233,8 @@ export function ScheduleView({ plan, today, initialView, initialDate, leitung }:
       {selected && (
         <ShiftDetail
           shift={selected}
-          person={plan.people.find((p) => p.name === selected.person)}
-          color={personColor(selected.person, plan.people.findIndex((p) => p.name === selected.person))}
+          person={people.find((p) => p.name === selected.person)}
+          color={personColor(selected.person, people.findIndex((p) => p.name === selected.person))}
           events={selectedEvents}
           onClose={closeDetail}
         />
@@ -307,7 +310,7 @@ function Legend() {
           className="h-3.5 w-5 rounded border border-dashed border-ink-soft"
           style={{ background: "repeating-linear-gradient(135deg, rgba(58,53,48,0.25) 0 3px, transparent 3px 6px)" }}
         />
-        Urlaub, Schule, Schulung, Meeting, Ahaus, Feiertag (angerechnet)
+        Schulung und Meeting (Arbeitszeit); Urlaub, Schule, Ahaus, Feiertag (angerechnet)
       </span>
       {marks.map((m) => (
         <span key={m.key} className="flex items-center gap-1.5">

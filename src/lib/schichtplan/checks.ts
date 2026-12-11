@@ -11,6 +11,7 @@ import {
 } from "./calendar";
 import { type Interval, SCHEDULE_PERIODS, type SchedulePeriod, fixedShiftsOn, periodFor } from "./periods";
 import { type Person, type PlanEvent, type Shift, type TeamPlan, countsAsWorkday } from "./plan";
+import { roleOn } from "./roles";
 
 /**
  * Regelprüfung für einen Planstand. Rein lesend: findet Auffälligkeiten,
@@ -93,17 +94,17 @@ export const RULES: Record<RuleId, { title: string; description: string }> = {
   besetzung: {
     title: "Besetzung",
     description:
-      "Mo–Fr 09–22 Uhr (ab Januar 2027 08–21 Uhr) und Sa/So 10–15 Uhr immer mindestens eine Person auf der Fläche. Wer im Kurs ist, zählt nicht als Flächenkraft – während eines Kurses arbeiten also zwei. An Schließtagen ist niemand eingeplant.",
+      "Mo–Fr 09–22 Uhr (ab Januar 2027 08–21 Uhr) und Sa/So 10–15 Uhr immer mindestens eine Person auf der Fläche. Wer im Kurs ist, zählt nicht als Flächenkraft – während eines Kurses arbeiten also zwei. Ab Januar 2027 sind Mo–Fr 8–15 Uhr immer zwei Personen da (donnerstags wegen der Schulung bis 14 Uhr). An Schließtagen ist niemand eingeplant.",
   },
   schichtzeiten: {
     title: "Schichtzeiten",
     description:
-      "November und Dezember: 9–15 und 15–22 bzw. 15–20:15, dienstags früh 9–16 (Teammeeting), an STASH-Tagen 9–16 und ab 14 Uhr. Ab Januar 2027: 8–15 und 15–21, donnerstags wegen der Schulung auch 8–14/14–21 bzw. 8–16/16–21. Wochenende 10–15.",
+      "November und Dezember: 9–15 und 15–22 bzw. 15–20:15, dienstags früh 9–16 (Teammeeting), an STASH-Tagen 9–16 und ab 14 Uhr. Ab Januar 2027: 8–15 und 15–21 bzw. 15–20:15, donnerstags wegen der Schulung auch 8–14/14–21 bzw. 8–16/16–21. Wochenende 10–15.",
   },
   festdienste: {
     title: "Feste Dienste",
     description:
-      "Bis Dezember: Leon nur montags 15–22 Uhr. Ab Januar 2027 (Kurse): Samuel Mo 8–15, Leon Mo + Mi 15–21, Lou Di 15–21 sowie Mi + Fr 8–15, Lina Do 8–15, Tina Do 18–20 und im Januar So 10–11. Leon und Tina kommen nur zu diesen Diensten.",
+      "Bis Dezember: Leon nur montags 15–22 Uhr. Ab Januar 2027 (Kurse): Samuel Mo 8–15, Leon Mo + Mi 15–21, Lou Di 15–21 sowie Mi + Fr 8–15, Lina Do 8–15, Tina Do 18–20 und im Januar So 10–11. Tina kommt nur zu ihren Kursen; Leon ist ab Januar voll im Stammteam.",
   },
   doppelbuchung: { title: "Doppelbuchungen", description: "Keine überlappenden Einträge einer Person am selben Tag." },
   abwesenheit: { title: "Abwesenheiten", description: "An Schul-, Ahaus- und Urlaubstagen kein Studiodienst." },
@@ -134,14 +135,14 @@ export const RULES: Record<RuleId, { title: string; description: string }> = {
     description: "Reguläre Wochenenddienste fair verteilen, höchstens 4 pro Person und Monat.",
   },
   wochenendfrei: {
-    title: "Frei rund ums Wochenende",
+    title: "Frei vor der Sonntagsschicht",
     description:
-      "Ab Januar 2027: Wer sonntags arbeitet, hat Freitag und Samstag davor frei; wer samstags arbeitet, hat Sonntag und Montag danach frei. Schulungen und Teammeetings zählen dafür nicht als Dienst.",
+      "Ab Januar 2027: Wer sonntags arbeitet, hat Freitag und Samstag davor frei. Schulungen und Teammeetings zählen dafür nicht als Dienst.",
   },
   feierabend: {
     title: "20:15-Regel",
     description:
-      "Sind abends zwei Personen da, endet eine um 20:15 Uhr. Frühe Feierabende gerecht verteilen. Gilt November und Dezember 2026 (ab Januar schließt das Studio um 21 Uhr).",
+      "Sind abends zwei Personen da, endet eine um 20:15 Uhr, die andere macht den Abschluss (bis Dezember 22 Uhr, ab Januar 2027 21 Uhr). Frühe Feierabende gerecht verteilen. Gilt ab November 2026.",
   },
   einarbeitung: {
     title: "Einarbeitung",
@@ -255,7 +256,7 @@ class PlanView {
   }
 
   core(date: string): Person[] {
-    return this.plan.people.filter((p) => this.cfg.coreRoles.includes(p.role) && isActive(p, date));
+    return this.plan.people.filter((p) => this.cfg.coreRoles.includes(roleOn(p, date)) && isActive(p, date));
   }
 
   reserve(): Person[] {
@@ -301,13 +302,34 @@ function checkCoverage(view: PlanView, cfg: RuleConfig): Finding[] {
         const prev = acc[acc.length - 1];
         return prev && prev.end === t ? [...acc.slice(0, -1), { start: prev.start, end: t + SLOT }] : [...acc, { start: t, end: t + SLOT }];
       }, []);
-    return gaps.map((g) => ({
+    const floorGaps = gaps.map((g): Finding => ({
       rule: "besetzung",
       severity: "fehler",
       date,
       message: `${dayLabel(date)}: ${formatTimeRange(g.start, g.end)} niemand auf der Fläche.`,
     }));
+    return [...floorGaps, ...doubleStaffingGaps(view, period, date)];
   });
+}
+
+/** Ab Januar 2027 sind wochentags vormittags mindestens zwei Personen im Studio (Kursleitung zählt mit). */
+function doubleStaffingGaps(view: PlanView, period: SchedulePeriod, date: string): Finding[] {
+  const required = period.doubleStaffed[weekdayIndex(date)];
+  if (!required) return [];
+  const studio = view.studio(date);
+  const slots = Array.from({ length: (required.end - required.start) / SLOT }, (_, i) => required.start + i * SLOT);
+  const thin = slots
+    .filter((t) => new Set(studio.filter((s) => covers(s, { start: t, end: t + SLOT })).map((s) => s.person)).size < 2)
+    .reduce<Interval[]>((acc, t) => {
+      const prev = acc[acc.length - 1];
+      return prev && prev.end === t ? [...acc.slice(0, -1), { start: prev.start, end: t + SLOT }] : [...acc, { start: t, end: t + SLOT }];
+    }, []);
+  return thin.map((g) => ({
+    rule: "besetzung",
+    severity: "fehler",
+    date,
+    message: `${dayLabel(date)}: ${formatTimeRange(g.start, g.end)} nur eine Person im Studio (vormittags doppelt besetzen).`,
+  }));
 }
 
 function checkDoubleBookings(view: PlanView): Finding[] {
@@ -513,11 +535,9 @@ function checkWeeklyHours(view: PlanView, cfg: RuleConfig): Finding[] {
   const fullWeeks = [...new Set(view.dates.map(startOfWeek))].filter(
     (w) => view.inPlan(w) && view.inPlan(addDays(w, 6)),
   );
-  return view.plan.people
-    .filter((p) => cfg.coreRoles.includes(p.role))
-    .flatMap((p) => {
+  return view.plan.people.flatMap((p) => {
       const weeks = fullWeeks
-        .filter((w) => isActive(p, w))
+        .filter((w) => isActive(p, w) && cfg.coreRoles.includes(roleOn(p, w)))
         .map((w) => ({
           week: w,
           hours: Array.from({ length: 7 }, (_, i) => addDays(w, i))
@@ -736,7 +756,8 @@ function checkShiftPatterns(view: PlanView, cfg: RuleConfig): Finding[] {
   return view.plan.shifts
     .filter((s) => s.kind === "Studio" && s.date >= cfg.shiftPatternFrom)
     .filter((s) => {
-      const role = view.plan.people.find((p) => p.name === s.person)?.role ?? "";
+      const person = view.plan.people.find((p) => p.name === s.person);
+      const role = person ? roleOn(person, s.date) : "";
       if (cfg.patternExemptRoles.includes(role)) return false;
       const stash = view.events(s.date).some((e) => e.category === "stash" && e.people.includes(s.person));
       const period = periodFor(s.date, cfg.periods);
@@ -808,13 +829,12 @@ function checkFixedShifts(view: PlanView, cfg: RuleConfig): Finding[] {
   return [...missing, ...extra];
 }
 
-/** Ab Januar 2027: frei vor der Sonntagsschicht (Fr, Sa) und nach der Samstagsschicht (So, Mo). */
-function checkWeekendRest(view: PlanView, cfg: RuleConfig): Finding[] {
+/** Ab Januar 2027: Wer sonntags arbeitet, hat Freitag und Samstag davor frei. */
+function checkSundayRest(view: PlanView, cfg: RuleConfig): Finding[] {
   return view.dates
-    .filter((d) => isWeekend(d) && periodFor(d, cfg.periods).hasWeekendRest && !view.closure(d))
+    .filter((d) => weekdayIndex(d) === 0 && periodFor(d, cfg.periods).hasSundayRest && !view.closure(d))
     .flatMap((date) => {
-      const isSunday = weekdayIndex(date) === 0;
-      const freeDays = isSunday ? [addDays(date, -2), addDays(date, -1)] : [addDays(date, 1), addDays(date, 2)];
+      const freeDays = [addDays(date, -2), addDays(date, -1)];
       return view
         .core(date)
         .filter((p) => view.studio(date, p.name).length > 0)
@@ -826,7 +846,7 @@ function checkWeekendRest(view: PlanView, cfg: RuleConfig): Finding[] {
               severity: "fehler" as const,
               date,
               person: p.name,
-              message: `${dayLabel(date)}: ${p.name} hat die ${isSunday ? "Sonntags" : "Samstags"}schicht, arbeitet aber ${dayLabel(d)} (${isSunday ? "Fr + Sa davor" : "So + Mo danach"} frei).`,
+              message: `${dayLabel(date)}: ${p.name} hat die Sonntagsschicht, arbeitet aber ${dayLabel(d)} (Fr + Sa davor frei).`,
             })),
         );
     });
@@ -856,7 +876,7 @@ export function checkPlan(plan: TeamPlan, cfg: RuleConfig = DEFAULT_RULES): Find
     ...checkWorkingDays(view, cfg),
     ...checkWeeklyHours(view, cfg),
     ...checkWeekends(view, cfg),
-    ...checkWeekendRest(view, cfg),
+    ...checkSundayRest(view, cfg),
     ...checkEarlyEnds(view, cfg),
     ...checkMentoring(view, cfg),
     ...checkCourses(view),

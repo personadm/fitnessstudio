@@ -17,7 +17,7 @@ const KIND_COLUMNS: { key: string; kinds: readonly ShiftKind[]; label: string; t
   { key: "schule", kinds: ["Schule"], label: "Schule" },
   { key: "urlaub", kinds: ["Urlaub"], label: "Urlaub" },
   { key: "schulung", kinds: ["Five-Schulung", "Schulung"], label: "Schulung" },
-  { key: "meeting", kinds: ["Teammeeting"], label: "Meeting", title: "Teammeeting außerhalb der Schicht" },
+  { key: "meeting", kinds: ["Teammeeting"], label: "Meeting", title: "Teammeeting vor dem Spätdienst – zählt als Arbeitszeit" },
   { key: "ahaus", kinds: ["Ahaus"], label: "Ahaus" },
   { key: "feiertag", kinds: ["Feiertag"], label: "Feiertag" },
 ];
@@ -355,6 +355,8 @@ function BalanceHistory({ accounts, colorOf }: { accounts: AccountsOverview; col
           {people.map((name) => {
             const personRows = accounts.rows.filter((r) => r.person === name);
             const start = personRows.find((r) => r.month === firstMonth)?.openingHours ?? null;
+            // Monate vor dem ersten Konto-Monat (Leon: Konto erst ab Januar 2027)
+            const accountFrom = personRows.find((r) => r.targetHours !== null)?.month ?? firstMonth;
             return (
               <tr key={name} className="border-b border-ink/[0.07] last:border-b-0">
                 <td className="px-3 py-2 font-semibold">
@@ -374,6 +376,10 @@ function BalanceHistory({ accounts, colorOf }: { accounts: AccountsOverview; col
                     >
                       {row?.note ? (
                         <span className="text-muted">nicht in Ochtrup</span>
+                      ) : m < accountFrom || (row && row.targetHours === null) ? (
+                        <span className="text-muted" title="in diesem Monat noch kein Stundenkonto">
+                          –
+                        </span>
                       ) : row?.closingHours == null ? (
                         <span className="text-muted">archiviert</span>
                       ) : (
