@@ -17,7 +17,7 @@ const KIND_COLUMNS: { key: string; kinds: readonly ShiftKind[]; label: string; t
   { key: "schule", kinds: ["Schule"], label: "Schule" },
   { key: "urlaub", kinds: ["Urlaub"], label: "Urlaub" },
   { key: "schulung", kinds: ["Five-Schulung", "Schulung"], label: "Schulung" },
-  { key: "meeting", kinds: ["Teammeeting"], label: "Meeting", title: "Teammeeting vor dem Spätdienst – zählt als Arbeitszeit" },
+  { key: "meeting", kinds: ["Teammeeting"], label: "Meeting", title: "Teammeeting außerhalb eines Dienstes – zählt als Arbeitszeit" },
   { key: "ahaus", kinds: ["Ahaus"], label: "Ahaus" },
   { key: "feiertag", kinds: ["Feiertag"], label: "Feiertag" },
 ];

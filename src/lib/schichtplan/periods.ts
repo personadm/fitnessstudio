@@ -2,7 +2,7 @@
  * Öffnungszeiten, Schichtraster und feste Dienste je Zeitraum.
  *
  * Bis Dezember 2026: Mo–Fr 9–22 Uhr, Schichtwechsel 15 Uhr, 20:15-Regel.
- * Ab Januar 2027: Mo–Fr 8–21 Uhr, Schichten 8–15 und 15–21 bzw. 15–20:15 Uhr,
+ * Ab Januar 2027: Mo–Fr 8–21 Uhr, Schichten 8–15 und 14–21 bzw. 14–20:15 Uhr,
  * feste Kursdienste, Vormittage doppelt besetzt, Fr + Sa frei vor der
  * Sonntagsschicht.
  */
@@ -84,19 +84,19 @@ const FROM_2027: SchedulePeriod = {
   weekendOpen: { start: 10, end: 15 },
   closingEnd: 21,
   earlyEnd: 20.25,
+  // Spätdienst ab 14 Uhr (eine Stunde Überschneidung mit dem Frühdienst, gegen Unterstunden)
   weekdayShifts: [
     { start: 8, end: 15 },
-    { start: 15, end: 21 },
-    { start: 15, end: 20.25 },
+    { start: 14, end: 21 },
+    { start: 14, end: 20.25 },
   ],
-  // Donnerstags Schulung 14–16 Uhr: Frühdienst bis 14 bzw. Spätdienst ab 14 Uhr
+  // Donnerstags Schulung 14–16 Uhr: Frühdienst bis 14 (oder 16), wer in der Schulung ist, danach 16–21
   shiftsByWeekday: {
     4: [
       { start: 8, end: 15 },
-      { start: 15, end: 21 },
-      { start: 15, end: 20.25 },
-      { start: 8, end: 14 },
       { start: 14, end: 21 },
+      { start: 14, end: 20.25 },
+      { start: 8, end: 14 },
       { start: 8, end: 16 },
       { start: 16, end: 21 },
     ],
@@ -107,10 +107,10 @@ const FROM_2027: SchedulePeriod = {
   ],
   fixedShifts: [
     { person: "Samuel", weekday: 1, start: 8, end: 15 },
-    { person: "Leon", weekday: 1, start: 15, end: 21 },
-    { person: "Lou", weekday: 2, start: 15, end: 21 },
+    { person: "Leon", weekday: 1, start: 14, end: 21 },
+    { person: "Lou", weekday: 2, start: 14, end: 21 },
     { person: "Lou", weekday: 3, start: 8, end: 15 },
-    { person: "Leon", weekday: 3, start: 15, end: 21 },
+    { person: "Leon", weekday: 3, start: 14, end: 21 },
     { person: "Lina", weekday: 4, start: 8, end: 15 },
     { person: "Tina", weekday: 4, start: 18, end: 20 },
     { person: "Lou", weekday: 5, start: 8, end: 15 },

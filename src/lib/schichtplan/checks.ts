@@ -99,12 +99,12 @@ export const RULES: Record<RuleId, { title: string; description: string }> = {
   schichtzeiten: {
     title: "Schichtzeiten",
     description:
-      "November und Dezember: 9–15 und 15–22 bzw. 15–20:15, dienstags früh 9–16 (Teammeeting), an STASH-Tagen 9–16 und ab 14 Uhr. Ab Januar 2027: 8–15 und 15–21 bzw. 15–20:15, donnerstags wegen der Schulung auch 8–14/14–21 bzw. 8–16/16–21. Wochenende 10–15.",
+      "November und Dezember: 9–15 und 15–22 bzw. 15–20:15, dienstags früh 9–16 (Teammeeting), an STASH-Tagen 9–16 und ab 14 Uhr. Ab Januar 2027: 8–15 und 14–21 bzw. 14–20:15 (Spätdienst ab 14 Uhr gegen Unterstunden), donnerstags wegen der Schulung auch 8–14 bzw. 8–16 und 16–21. Wochenende 10–15.",
   },
   festdienste: {
     title: "Feste Dienste",
     description:
-      "Bis Dezember: Leon nur montags 15–22 Uhr. Ab Januar 2027 (Kurse): Samuel Mo 8–15, Leon Mo + Mi 15–21, Lou Di 15–21 sowie Mi + Fr 8–15, Lina Do 8–15, Tina Do 18–20 und im Januar So 10–11. Tina kommt nur zu ihren Kursen; Leon ist ab Januar voll im Stammteam.",
+      "Bis Dezember: Leon nur montags 15–22 Uhr. Ab Januar 2027 (Kurse): Samuel Mo 8–15, Leon Mo + Mi 14–21, Lou Di 14–21 sowie Mi + Fr 8–15, Lina Do 8–15, Tina Do 18–20 und im Januar So 10–11. Tina kommt nur zu ihren Kursen; Leon ist ab Januar voll im Stammteam.",
   },
   doppelbuchung: { title: "Doppelbuchungen", description: "Keine überlappenden Einträge einer Person am selben Tag." },
   abwesenheit: { title: "Abwesenheiten", description: "An Schul-, Ahaus- und Urlaubstagen kein Studiodienst." },
@@ -128,7 +128,7 @@ export const RULES: Record<RuleId, { title: string; description: string }> = {
   wochenstunden: {
     title: "Wochenstunden",
     description:
-      "Ziel 35 h pro Woche; 38 h als Obergrenze (Annahme aus der bisherigen Berechnung). Mit den festen Schichtlängen (6–7 h, Wochenende 5 h) und höchstens 5 Tagen entsteht strukturell ein Minus.",
+      "Ziel 35 h pro Woche; 38 h als Obergrenze (Annahme aus der bisherigen Berechnung). Mit den festen Schichtlängen (ab Januar 2027 meist 7 h, Wochenende 5 h) und höchstens 5 Tagen entsteht strukturell ein Minus.",
   },
   wochenenden: {
     title: "Wochenenden",

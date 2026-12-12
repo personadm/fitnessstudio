@@ -187,9 +187,9 @@
  },
  "assumptions": [
   "Soll 150,5 h pro Monat (aus Numbers). Die Oktober-Datei rechnete mit 155 h (35 h × 31/7) und Übertrag 0 – daher dort andere Endstände.",
-  "Schule wird mit 7 h, Urlaub/Feiertag mit 5,83 h pro Tag angerechnet. Feier- und Schließtage Mo–Fr gelten nur als Gutschrift und nicht als Einsatztag (zuletzt Neujahr, 01.01.2027); Feiertage am Samstag (03.10., 26.12.) ohne Gutschrift.",
+  "Schule wird mit 7 h, Urlaub mit 5,83 h pro Tag angerechnet; Feier- und Schließtage bis Dezember 2026 mit 5,83 h, ab Januar 2027 mit 7 h. Sie gelten nur als Gutschrift und nicht als Einsatztag; Feiertage am Samstag (03.10., 26.12.) ohne Gutschrift.",
   "Ahaus-Tage (bis Dezember 2026) sind vorläufig mit 7 h (09–16 Uhr) als bezahlter externer Tag angerechnet – unbestätigt. Ab Januar 2027 entfällt Ahaus.",
-  "Krankheit würde vorläufig nach ausgefallenen Planstunden angerechnet.",
+  "Krankheit: bis Dezember 2026 vorläufig nach ausgefallenen Planstunden, ab Januar 2027 mit 7 h pro Krankheitstag.",
   "Historische Zeiten ohne Pausenabzug übernommen.",
   "Alle Werte sind Plan/Prognose, keine bestätigten Ist-Stunden.",
   "Kosten = angerechnete Stunden × Stundenlohn, ohne Arbeitgeber-Nebenkosten und Zuschläge – keine Lohnabrechnung.",
@@ -198,7 +198,7 @@
   "38 h/Woche als Obergrenze ist eine Annahme aus der bisherigen Berechnung, keine bestätigte Vertragsregel.",
   "Leon, Erik und Tina: Stundenlohn unbekannt – ihre Dienste fehlen in den Kosten.",
   "Teammeetings und Schulungen zählen als Arbeitszeit: Sie werden mit ihrer Dauer angerechnet und zählen als Einsatztag.",
-  "Ab Januar 2027: Öffnungszeiten Mo–Fr 8–21 Uhr, Sa/So/Feiertag 10–15 Uhr; Schichten 8–15 und 15–21 bzw. 15–20:15 Uhr, vormittags immer zwei Personen.",
+  "Ab Januar 2027: Öffnungszeiten Mo–Fr 8–21 Uhr, Sa/So/Feiertag 10–15 Uhr; Schichten 8–15 und 14–21 bzw. 14–20:15 Uhr, vormittags immer zwei Personen.",
   "Leon: ab Januar 2027 im Stammteam mit 150,5 h Soll; sein Stundenkonto startet am 01.01.2027 mit 0 h (Startstand angenommen)."
  ],
  "previousPlans": [
@@ -287,6 +287,24 @@
     "Samuel": -44.43
    },
    "costEUR": 4416.46
+  },
+  {
+   "month": "2027-01",
+   "label": "Plan vom 11.12.2026 (Spätdienst ab 15 Uhr, Neujahr 5,83 h)",
+   "hours": {
+    "Lou": 143.58,
+    "Lina": 143.58,
+    "Samuel": 140.58,
+    "Leon": 128.58,
+    "Tina": 21
+   },
+   "closingBalanceHours": {
+    "Lou": -31.96,
+    "Lina": -27.43,
+    "Samuel": -38.68,
+    "Leon": -21.92
+   },
+   "costEUR": 4533.4
   }
  ],
  "planningNotes": [
@@ -506,15 +524,16 @@
   },
   {
    "month": "2027-01",
-   "kind": "diskrepanz",
-   "title": "20:15-Regel ↔ Einarbeitung durch Lou",
-   "text": "Die Kursleitung bleibt bis 21 Uhr (feste Dienste), daher geht die zweite Person um 20:15 – je dreimal: Lou montags, Leon dienstags, Lina und Samuel an den übrigen Abenden (Mo 25., Di 26. und mittwochs). Dadurch arbeitet Lou an 10 Tagen ohne Lina oder Samuel (u. a. montags und dienstags abends mit Leon)."
+   "kind": "annahme",
+   "title": "20:15-Feierabende gerecht verteilt",
+   "text": "Die Kursleitung bleibt bis 21 Uhr (feste Dienste), daher geht die zweite Person um 20:15 – je dreimal: Lou montags, Leon dienstags, Lina und Samuel an den übrigen Abenden (Mo 25., Di 26. und mittwochs). Weil Früh- und Spätdienst sich 14–15 Uhr überschneiden, arbeitet Lou fast immer mit Lina oder Samuel zusammen – nur am Do 14.01. nicht.",
+   "confirmedOn": "2026-12-11"
   },
   {
    "month": "2027-01",
    "kind": "diskrepanz",
    "title": "Azubis bis 35 h ↔ Schichtlängen",
-   "text": "Mit 7-h-Frühdiensten, 6-h- bzw. 5,25-h-Spätdiensten, 5-h-Wochenenden und höchstens 5 Tagen kommt niemand auf 35 h pro Woche. Januar: Lou 143,58 h, Lina 143,58 h, Samuel 140,58 h, Leon 128,58 h (Soll 150,5 h). Stand 31.01.: Lou −31,96 h, Lina −27,43 h, Samuel −38,68 h, Leon −21,92 h."
+   "text": "Auch mit 7-h-Diensten (Spätdienst ab 14 Uhr), 6,25 h beim 20:15-Feierabend, 5-h-Wochenenden und höchstens 5 Tagen bleibt ein kleines Minus. Januar: Lou 147,75 h, Lina 149,75 h, Samuel 145,75 h, Leon 137,75 h (Soll 150,5 h). Stand 31.01.: Lou −27,79 h, Lina −21,26 h, Samuel −33,51 h, Leon −12,75 h."
   },
   {
    "month": "2027-01",
@@ -534,7 +553,7 @@
    "month": "2027-01",
    "kind": "annahme",
    "title": "Leon voll im Stammteam",
-   "text": "Leon arbeitet nur noch in Ochtrup, Soll 150,5 h pro Monat wie Lou, Lina und Samuel. Neujahr ist ihm wie den anderen mit 5,83 h angerechnet.",
+   "text": "Leon arbeitet nur noch in Ochtrup, Soll 150,5 h pro Monat wie Lou, Lina und Samuel. Neujahr ist ihm wie den anderen mit 7 h angerechnet.",
    "confirmedOn": "2026-12-11"
   },
   {
@@ -548,7 +567,7 @@
    "month": "2027-01",
    "kind": "annahme",
    "title": "Schulung und Teammeeting sind Arbeitszeit",
-   "text": "Sie werden mit ihrer Dauer angerechnet und zählen als Einsatztag. Teammeeting dienstags 14–15 Uhr für Lou, Lina, Samuel und Leon: Der Frühdienst ist ohnehin da, der Spätdienst kommt um 14 Uhr. Schulung donnerstags 14–16 Uhr für Lou, Lina und Tina.",
+   "text": "Sie werden mit ihrer Dauer angerechnet und zählen als Einsatztag. Teammeeting dienstags 14–15 Uhr für Lou, Lina, Samuel und Leon – es liegt in der Überschneidung von Früh- und Spätdienst. Schulung donnerstags 14–16 Uhr für Lou, Lina und Tina.",
    "confirmedOn": "2026-12-11"
   },
   {
@@ -576,7 +595,7 @@
    "month": "2027-01",
    "kind": "annahme",
    "title": "Neujahr geschlossen",
-   "text": "Am Fr 01.01. bleibt das Studio zu; Lou, Lina, Samuel und Leon bekommen je 5,83 h Feiertag angerechnet."
+   "text": "Am Fr 01.01. bleibt das Studio zu; Lou, Lina, Samuel und Leon bekommen je 7 h Feiertag angerechnet."
   },
   {
    "month": "2027-01",
@@ -588,7 +607,7 @@
    "month": "2027-01",
    "kind": "offen",
    "title": "Stundenlöhne Leon und Tina",
-   "text": "Unbekannt – Leons 128,58 h und Tinas 21 h fehlen in den Kosten."
+   "text": "Unbekannt – Leons 137,75 h und Tinas 21 h fehlen in den Kosten."
   },
   {
    "month": "2027-01",
@@ -607,6 +626,26 @@
    "kind": "offen",
    "title": "Dienste bis 21 Uhr bei Minderjährigen",
    "text": "Falls Lina oder Samuel unter 18 sind, dürfen sie in der Regel nur bis 20 Uhr arbeiten – dann passen die Spätdienste bis 21 Uhr nicht."
+  },
+  {
+   "month": "2027-01",
+   "kind": "annahme",
+   "title": "Spätdienst ab 14 Uhr",
+   "text": "Alle Spätdienste beginnen um 14 statt 15 Uhr, auch die festen Kursdienste (Leon Mo + Mi, Lou Di 14–21 Uhr) – gegen Unterstunden. Früh- und Spätdienst überschneiden sich 14–15 Uhr; donnerstags bleibt es wegen der Schulung bei 8–14/16 und 14–21 bzw. 16–21 Uhr.",
+   "confirmedOn": "2026-12-12"
+  },
+  {
+   "month": "2027-01",
+   "kind": "annahme",
+   "title": "Feiertage und Krankheit mit 7 h",
+   "text": "Ab Januar werden Feiertage und Krankheitstage mit 7 h angerechnet (bis Dezember 5,83 h bzw. ausgefallene Planstunden).",
+   "confirmedOn": "2026-12-12"
+  },
+  {
+   "month": "2027-01",
+   "kind": "offen",
+   "title": "Urlaub ab Januar",
+   "text": "Urlaubstage sind weiter mit 5,83 h angesetzt – sollen sie wie Feiertage und Krankheit auch 7 h bekommen?"
   }
  ]
 }
