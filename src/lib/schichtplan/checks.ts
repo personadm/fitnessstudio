@@ -76,6 +76,7 @@ export type RuleId =
   | "festdienste"
   | "doppelbuchung"
   | "abwesenheit"
+  | "gutschrift"
   | "ausgeschieden"
   | "termine"
   | "teammeeting"
@@ -108,6 +109,10 @@ export const RULES: Record<RuleId, { title: string; description: string }> = {
   },
   doppelbuchung: { title: "Doppelbuchungen", description: "Keine überlappenden Einträge einer Person am selben Tag." },
   abwesenheit: { title: "Abwesenheiten", description: "An Schul-, Ahaus- und Urlaubstagen kein Studiodienst." },
+  gutschrift: {
+    title: "Gutschrift Urlaub/Feiertag",
+    description: "Urlaubs-, Feier- und Krankheitstage werden bis Dezember 2026 mit 5,83 h, ab Januar 2027 mit 7 h angerechnet.",
+  },
   ausgeschieden: { title: "Ausgeschiedene", description: "Nach dem Austritt keine Einplanung mehr." },
   termine: {
     title: "Sondertermine",
@@ -360,6 +365,26 @@ function checkAbsences(view: PlanView): Finding[] {
         message: `${dayLabel(absence.date)}: ${absence.person} hat ${absence.kind}, ist aber ${formatTimeRange(s.start, s.end)} im Studio eingeplant.`,
       })),
     );
+}
+
+const CREDIT_KINDS = new Set(["Urlaub", "Feiertag"]);
+
+function checkCreditHours(view: PlanView): Finding[] {
+  return view.dates.flatMap((date) => {
+    const expected = periodFor(date).creditHours;
+    return view.plan.people.flatMap((p) =>
+      view
+        .shifts(date, p.name)
+        .filter((s) => CREDIT_KINDS.has(s.kind) && Math.abs(s.hours - expected) > 0.005)
+        .map((s) => ({
+          rule: "gutschrift" as const,
+          severity: "warnung" as const,
+          date,
+          person: p.name,
+          message: `${dayLabel(date)}: ${p.name} – ${s.kind} mit ${formatHours(s.hours)} angerechnet, vorgesehen sind ${formatHours(expected)}.`,
+        })),
+    );
+  });
 }
 
 function checkInactive(view: PlanView): Finding[] {
@@ -868,6 +893,7 @@ export function checkPlan(plan: TeamPlan, cfg: RuleConfig = DEFAULT_RULES): Find
     ...checkFixedShifts(view, cfg),
     ...checkDoubleBookings(view),
     ...checkAbsences(view),
+    ...checkCreditHours(view),
     ...checkInactive(view),
     ...checkEventAttendance(view, cfg),
     ...checkMeetings(view, cfg),

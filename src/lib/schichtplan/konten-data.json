@@ -187,7 +187,7 @@
  },
  "assumptions": [
   "Soll 150,5 h pro Monat (aus Numbers). Die Oktober-Datei rechnete mit 155 h (35 h × 31/7) und Übertrag 0 – daher dort andere Endstände.",
-  "Schule wird mit 7 h, Urlaub mit 5,83 h pro Tag angerechnet; Feier- und Schließtage bis Dezember 2026 mit 5,83 h, ab Januar 2027 mit 7 h. Sie gelten nur als Gutschrift und nicht als Einsatztag; Feiertage am Samstag (03.10., 26.12.) ohne Gutschrift.",
+  "Schule wird mit 7 h angerechnet; Urlaub, Feier- und Schließtage bis Dezember 2026 mit 5,83 h, ab Januar 2027 mit 7 h pro Tag. Sie gelten nur als Gutschrift und nicht als Einsatztag; Feiertage am Samstag (03.10., 26.12.) ohne Gutschrift.",
   "Ahaus-Tage (bis Dezember 2026) sind vorläufig mit 7 h (09–16 Uhr) als bezahlter externer Tag angerechnet – unbestätigt. Ab Januar 2027 entfällt Ahaus.",
   "Krankheit: bis Dezember 2026 vorläufig nach ausgefallenen Planstunden, ab Januar 2027 mit 7 h pro Krankheitstag.",
   "Historische Zeiten ohne Pausenabzug übernommen.",
@@ -637,15 +637,9 @@
   {
    "month": "2027-01",
    "kind": "annahme",
-   "title": "Feiertage und Krankheit mit 7 h",
-   "text": "Ab Januar werden Feiertage und Krankheitstage mit 7 h angerechnet (bis Dezember 5,83 h bzw. ausgefallene Planstunden).",
+   "title": "Urlaub, Feiertage und Krankheit mit 7 h",
+   "text": "Ab Januar werden Urlaubs-, Feier- und Krankheitstage mit 7 h angerechnet (bis Dezember 5,83 h, Krankheit nach ausgefallenen Planstunden). Im Januar ist kein Urlaub eingeplant; die Prüfung meldet künftig abweichende Gutschriften.",
    "confirmedOn": "2026-12-12"
-  },
-  {
-   "month": "2027-01",
-   "kind": "offen",
-   "title": "Urlaub ab Januar",
-   "text": "Urlaubstage sind weiter mit 5,83 h angesetzt – sollen sie wie Feiertage und Krankheit auch 7 h bekommen?"
   }
  ]
 }

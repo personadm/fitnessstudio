@@ -44,6 +44,8 @@ export interface SchedulePeriod {
   hasSundayRest: boolean;
   /** Zeit, in der wochentags mindestens zwei Personen im Studio sind (0 = Sonntag … 6 = Samstag) */
   doubleStaffed: Readonly<Partial<Record<number, Interval>>>;
+  /** Angerechnete Stunden pro Urlaubs-, Feier- und Krankheitstag */
+  creditHours: number;
 }
 
 const UNTIL_2026: SchedulePeriod = {
@@ -75,6 +77,7 @@ const UNTIL_2026: SchedulePeriod = {
   fixedOnly: ["Leon"],
   hasSundayRest: false,
   doubleStaffed: {},
+  creditHours: 5.83,
 };
 
 const FROM_2027: SchedulePeriod = {
@@ -126,6 +129,7 @@ const FROM_2027: SchedulePeriod = {
     4: { start: 8, end: 14 },
     5: { start: 8, end: 15 },
   },
+  creditHours: 7,
 };
 
 export const SCHEDULE_PERIODS: readonly SchedulePeriod[] = [UNTIL_2026, FROM_2027];
